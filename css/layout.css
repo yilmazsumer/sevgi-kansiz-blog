@@ -1,0 +1,302 @@
+/* ==========================================================================
+   Layout Architecture: Grid, Subgrid, Bento Grid, Sticky Split & @container
+   ========================================================================== */
+
+@layer layout {
+  .container {
+    width: min(100% - clamp(1.5rem, 4vw, 4rem), var(--container-max));
+    margin-inline: auto;
+  }
+
+  .section {
+    padding-block: var(--space-2xl);
+    position: relative;
+  }
+
+  .section--tinted {
+    background-color: var(--bg-secondary);
+    border-block: 1px solid var(--border-subtle);
+  }
+
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+  }
+
+  .section-header__meta {
+    max-width: 68ch;
+  }
+
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brand-teal);
+    margin-bottom: var(--space-xs);
+  }
+
+  .section-eyebrow::before {
+    content: "";
+    width: 20px;
+    height: 2px;
+    background: currentColor;
+    border-radius: var(--radius-full);
+  }
+
+  .section-title {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-xs);
+  }
+
+  .section-desc {
+    font-size: var(--text-base);
+    color: var(--text-muted);
+    max-width: 62ch;
+  }
+
+  /* ------------------------------------------------------------------------
+     Hero Layout
+     ------------------------------------------------------------------------ */
+  .hero {
+    padding-top: clamp(6.5rem, 10vw, 8.5rem);
+    padding-bottom: var(--space-xl);
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Bento Grid: Akademik Metrikler & Öne Çıkanlar
+     ------------------------------------------------------------------------ */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+
+  .bento-item--stanford {
+    grid-column: span 6;
+  }
+
+  .bento-item--metrics {
+    grid-column: span 6;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+
+  .bento-item--specialty {
+    grid-column: span 4;
+  }
+
+  .bento-item--links {
+    grid-column: span 8;
+  }
+
+  @media (max-width: 1024px) {
+    .bento-item--stanford,
+    .bento-item--metrics,
+    .bento-item--specialty,
+    .bento-item--links {
+      grid-column: span 12;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .bento-item--metrics {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Köşe Yazıları Grid + Subgrid + Container Queries (@container)
+     ------------------------------------------------------------------------ */
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: var(--space-lg);
+    align-items: stretch;
+  }
+
+  /* Kart içi dikey hizalama için CSS Subgrid desteği */
+  @supports (grid-template-rows: subgrid) {
+    .blog-card {
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+    }
+  }
+
+  .blog-card-wrapper {
+    container-type: inline-size;
+    container-name: blogcard;
+    display: flex;
+  }
+
+  .blog-card-wrapper > .blog-card {
+    width: 100%;
+  }
+
+  @container blogcard (min-width: 440px) {
+    .blog-card__title {
+      font-size: 1.45rem;
+    }
+    .blog-card__meta-row {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  /* Öne Çıkan Yazı Düzeni */
+  .featured-post-container {
+    container-type: inline-size;
+    container-name: featuredpost;
+    margin-bottom: var(--space-xl);
+  }
+
+  .featured-post {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  @container featuredpost (min-width: 760px) {
+    .featured-post {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Sticky Split Layout: Akademik Geçmiş & Biyografi
+     ------------------------------------------------------------------------ */
+  .sticky-split {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.35fr);
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: start;
+  }
+
+  .sticky-split__aside {
+    position: sticky;
+    top: 5.5rem;
+  }
+
+  @media (max-width: 920px) {
+    .sticky-split {
+      grid-template-columns: 1fr;
+    }
+    .sticky-split__aside {
+      position: static;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Tezler & Projeler Gridleri
+     ------------------------------------------------------------------------ */
+  .dual-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: var(--space-lg);
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: var(--space-md);
+  }
+
+  /* ------------------------------------------------------------------------
+     Makaleler Kütüphanesi (Container Query destekli liste/kart)
+     ------------------------------------------------------------------------ */
+  .publications-list {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .pub-item-container {
+    container-type: inline-size;
+    container-name: pubcard;
+  }
+
+  .pub-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  @container pubcard (min-width: 680px) {
+    .pub-card__header {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: start;
+      gap: var(--space-md);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Dersler & İletişim Grid
+     ------------------------------------------------------------------------ */
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: var(--space-md);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+@layer utilities {
+  .flex-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .mt-sm {
+    margin-top: var(--space-sm);
+  }
+
+  .mt-md {
+    margin-top: var(--space-md);
+  }
+
+  .mt-lg {
+    margin-top: var(--space-lg);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+}

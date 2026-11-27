@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Animations, Scroll Reveal & @media print Academic CV Output
+   ========================================================================== */
+
+@layer animations {
+  @keyframes crystalSpin {
+    0% {
+      transform: rotateX(22deg) rotateY(0deg) rotateZ(8deg);
+    }
+    50% {
+      transform: rotateX(-16deg) rotateY(180deg) rotateZ(-6deg);
+    }
+    100% {
+      transform: rotateX(22deg) rotateY(360deg) rotateZ(8deg);
+    }
+  }
+
+  @keyframes orbitOne {
+    from {
+      transform: rotateX(68deg) rotateY(22deg) rotateZ(0deg);
+    }
+    to {
+      transform: rotateX(68deg) rotateY(22deg) rotateZ(360deg);
+    }
+  }
+
+  @keyframes orbitTwo {
+    from {
+      transform: rotateX(-55deg) rotateY(42deg) rotateZ(0deg);
+    }
+    to {
+      transform: rotateX(-55deg) rotateY(42deg) rotateZ(360deg);
+    }
+  }
+
+  @keyframes pulseAtom {
+    0%,
+    100% {
+      box-shadow: 0 0 12px var(--crystal-atom-2), 0 0 28px var(--brand-amber-soft);
+    }
+    50% {
+      box-shadow: 0 0 22px var(--crystal-atom-2), 0 0 42px var(--brand-amber-soft);
+    }
+  }
+
+  .lattice-node--center {
+    animation: pulseAtom 3.2s ease-in-out infinite;
+  }
+
+  /* Kaydırma ile Görünüm Animasyonu */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 600ms var(--ease-out-expo),
+      transform 600ms var(--ease-out-expo);
+  }
+
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .crystal-scene,
+    .orbital-ring,
+    .lattice-node--center {
+      animation: none !important;
+    }
+
+    [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Akademik Özgeçmiş & Yayın Listesi Baskı Stili (@media print)
+   ========================================================================== */
+@layer print {
+  @media print {
+    @page {
+      margin: 1.6cm;
+      size: A4;
+    }
+
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      font-size: 10.5pt;
+      line-height: 1.45;
+    }
+
+    body::before,
+    .reading-progress-track,
+    .site-header,
+    .mobile-nav-drawer,
+    .hero__actions,
+    .filter-toolbar,
+    .pub-actions,
+    .blog-card__footer,
+    #iletisim form,
+    .site-footer,
+    .modal-backdrop,
+    .toast {
+      display: none !important;
+    }
+
+    .print-only-header {
+      display: block !important;
+      border-bottom: 2px solid #0f2547;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section {
+      padding-block: 1rem !important;
+    }
+
+    .section--tinted {
+      background: #ffffff !important;
+      border: none !important;
+    }
+
+    .card,
+    .pub-card,
+    .timeline-item,
+    .blog-card {
+      box-shadow: none !important;
+      border: 1px solid #cbd5e1 !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    a::after {
+      content: "";
+    }
+  }
+}
