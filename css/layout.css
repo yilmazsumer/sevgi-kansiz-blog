@@ -85,6 +85,35 @@
     }
   }
 
+  /* Alt Sayfa Üst Başlığı (Page Banner) */
+  .page-banner {
+    padding-top: clamp(6.5rem, 10vw, 8.25rem);
+    padding-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 88% 22%, var(--brand-teal-soft), transparent 46%),
+      radial-gradient(circle at 12% 80%, var(--brand-amber-soft), transparent 42%),
+      var(--bg-secondary);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .page-banner__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) auto;
+    align-items: end;
+    gap: var(--space-lg);
+  }
+
+  @media (max-width: 820px) {
+    .page-banner__grid {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+  }
+
   /* ------------------------------------------------------------------------
      Bento Grid: Akademik Metrikler & Öne Çıkanlar
      ------------------------------------------------------------------------ */

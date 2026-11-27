@@ -1139,4 +1139,323 @@
   .print-only-header {
     display: none;
   }
+
+  /* ------------------------------------------------------------------------
+     11. Fizik Temalı Sayfa Geçiş Preloader'ı (.page-preloader)
+     ------------------------------------------------------------------------ */
+  .page-preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 250;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(circle at center, var(--brand-teal-soft), transparent 55%),
+      var(--bg-primary);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 360ms var(--ease-out-expo),
+      visibility 360ms var(--ease-out-expo),
+      transform 360ms var(--ease-out-expo);
+  }
+
+  .page-preloader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(1.02);
+  }
+
+  .page-preloader__inner {
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    padding: 2rem;
+    text-align: center;
+    max-width: 340px;
+  }
+
+  .orbital-loader {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    display: grid;
+    place-items: center;
+  }
+
+  .orbital-loader__nucleus {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffffff, var(--brand-amber));
+    box-shadow: 0 0 18px var(--brand-amber);
+    z-index: 2;
+  }
+
+  .orbital-loader__ring {
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    border-top-color: var(--brand-teal);
+    border-right-color: rgba(13, 148, 136, 0.28);
+  }
+
+  .orbital-loader__ring--1 {
+    animation: loaderOrbitA 1.35s linear infinite;
+  }
+
+  .orbital-loader__ring--2 {
+    inset: 12px;
+    border-top-color: var(--brand-amber);
+    border-left-color: rgba(200, 138, 43, 0.28);
+    animation: loaderOrbitB 1.8s linear infinite reverse;
+  }
+
+  .orbital-loader__ring--3 {
+    inset: 22px;
+    border-bottom-color: var(--brand-navy);
+    border-right-color: var(--border-strong);
+    animation: loaderOrbitC 1.1s linear infinite;
+  }
+
+  .page-preloader__title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .page-preloader__status {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--brand-teal);
+    letter-spacing: 0.04em;
+  }
+
+  .page-preloader__bar {
+    width: 170px;
+    height: 3px;
+    background: var(--border-subtle);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+
+  .page-preloader__bar::after {
+    content: "";
+    display: block;
+    width: 48%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--brand-teal), var(--brand-amber));
+    border-radius: inherit;
+    animation: loaderSweep 1.1s ease-in-out infinite;
+  }
+
+  /* ------------------------------------------------------------------------
+     12. Fizik & Kristalografi Görsel Süslemeleri ve Dalga Ayırıcıları
+     ------------------------------------------------------------------------ */
+  .hero-visual-stack {
+    position: relative;
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .hero-orbit-decor {
+    position: absolute;
+    inset: -18px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.55;
+  }
+
+  .hero-orbit-decor svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-orbit-ring {
+    transform-origin: center;
+    animation: ringSlowSpin 36s linear infinite;
+  }
+
+  .hero-orbit-ring--reverse {
+    transform-origin: center;
+    animation: ringSlowSpin 48s linear infinite reverse;
+  }
+
+  .hero-portrait-card {
+    z-index: 1;
+  }
+
+  /* Bragg X-Işını Kırınımı Kartı */
+  .bragg-diagram {
+    position: relative;
+    z-index: 1;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 0.9rem 1.15rem;
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .bragg-diagram__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .bragg-diagram__formula {
+    color: var(--brand-amber);
+    font-weight: 700;
+  }
+
+  .bragg-diagram__svg {
+    width: 100%;
+    height: 82px;
+  }
+
+  .bragg-beam {
+    stroke-dasharray: 8 6;
+    animation: xrayPulse 2.4s linear infinite;
+  }
+
+  .bragg-atom {
+    animation: atomFloat 3.6s ease-in-out infinite;
+  }
+
+  /* Alt Sayfa Başlık Dekoru & Fizik Formül Rozeti */
+  .page-banner__waves {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.28;
+    z-index: 0;
+  }
+
+  .page-banner__waves path {
+    animation: waveDrift 14s ease-in-out infinite alternate;
+  }
+
+  .page-banner__breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    margin-bottom: var(--space-xs);
+  }
+
+  .page-banner__breadcrumb a:hover {
+    color: var(--brand-teal);
+  }
+
+  .page-banner__title {
+    font-size: clamp(1.9rem, 1.5rem + 1.8vw, 2.85rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .physics-formula-pill {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.8rem 1.15rem;
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .physics-formula-pill__label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--brand-teal);
+    font-weight: 700;
+  }
+
+  .physics-formula-pill__eq {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  /* Fizik Şeridi (Ana Sayfa) */
+  .physics-ribbon {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+  }
+
+  .physics-ribbon__item {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+    display: grid;
+    gap: 0.25rem;
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .physics-ribbon__item:hover {
+    border-color: var(--brand-teal);
+    transform: translateY(-2px);
+  }
+
+  .physics-ribbon__eq {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--brand-teal);
+  }
+
+  .physics-ribbon__name {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  /* Bölüm Arası Sinüzoidal Duran Dalga Ayırıcı */
+  .physics-wave-divider {
+    width: 100%;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .physics-wave-divider svg {
+    width: min(100%, 960px);
+    height: 36px;
+  }
+
+  .physics-wave-divider path {
+    animation: waveDrift 10s ease-in-out infinite alternate;
+  }
+
+  /* Ders Kartı Fizik Bağıntısı */
+  .course-formula {
+    margin-top: auto;
+    padding-top: 0.65rem;
+    border-top: 1px dashed var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--brand-amber);
+    font-weight: 600;
+  }
 }

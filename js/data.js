@@ -337,38 +337,51 @@ window.SITE_DATA = {
       code: "FİZ 101 / 102",
       name: "Fizik I & Fizik II",
       level: "Lisans — Mühendislik Programları",
-      desc: "Klasik mekanik, Newton yasaları, iş-enerji, dönme dinamiği ile elektrik alan, Gauss yasası, manyetizma ve elektromanyetik indüksiyon ilkeleri."
+      desc: "Klasik mekanik, Newton yasaları, iş-enerji, dönme dinamiği ile elektrik alan, Gauss yasası, manyetizma ve elektromanyetik indüksiyon ilkeleri.",
+      formula: "F = dp/dt  |  ∮ E · dA = Q / ε₀"
     },
     {
       code: "FİZL 101 / 102",
       name: "Genel Fizik Laboratuvarı I & II",
       level: "Lisans — Uygulamalı Laboratuvar",
-      desc: "Ölçme ve hata analizi, serbest düşme, basit sarkaç, Ohm yasası, Wheatstone köprüsü ve osiloskop ile deneysel veri toplama."
+      desc: "Ölçme ve hata analizi, serbest düşme, basit sarkaç, Ohm yasası, Wheatstone köprüsü ve osiloskop ile deneysel veri toplama.",
+      formula: "T = 2π √(L / g)  |  V = I · R"
     },
     {
       code: "TEM 201",
       name: "Mekanik",
       level: "Lisans — Temel Bilimler",
-      desc: "Parçacık sistemleri dinamiği, merkezsel kuvvetler, korunum yasaları ve katı cisimlerin uzaysal hareketinin matematiksel modellenmesi."
+      desc: "Parçacık sistemleri dinamiği, merkezsel kuvvetler, korunum yasaları ve katı cisimlerin uzaysal hareketinin matematiksel modellenmesi.",
+      formula: "L = T − V  |  d/dt (∂L/∂q̇) − ∂L/∂q = 0"
     },
     {
       code: "TEM 204",
       name: "Optik ve Dalgalar",
       level: "Lisans — Temel Bilimler",
-      desc: "Geometrik optik, girişim, kırınım (difraksiyon) fiziği ve elektromanyetik dalgaların madde ile etkileşimi — kristalografiye giden temel fizik köprüsü."
+      desc: "Geometrik optik, girişim, kırınım (difraksiyon) fiziği ve elektromanyetik dalgaların madde ile etkileşimi — kristalografiye giden temel fizik köprüsü.",
+      formula: "nλ = 2d sinθ  |  I(θ) = I₀ [sin(β)/β]²"
     },
     {
       code: "LAB 206",
       name: "Titreşim ve Dalgalar Laboratuvarı",
       level: "Lisans — Uygulamalı Laboratuvar",
-      desc: "Zorlanmış titreşimler, rezonans frekansları, duran dalgalar ve akustik/optik dalga girişim deneyleri."
+      desc: "Zorlanmış titreşimler, rezonans frekansları, duran dalgalar ve akustik/optik dalga girişim deneyleri.",
+      formula: "ẍ + 2γẋ + ω₀²x = (F₀/m) cos(ωt)"
     },
     {
       code: "LAB 302",
       name: "Elektronik & Nükleer Fizik Lab. II",
       level: "Lisans — İleri Laboratuvar",
-      desc: "Yarı iletken devre elemanları, yükselteç karakteristikleri ile radyasyon dedektörleri ve soğurma katsayısı ölçümleri."
+      desc: "Yarı iletken devre elemanları, yükselteç karakteristikleri ile radyasyon dedektörleri ve soğurma katsayısı ölçümleri.",
+      formula: "I(x) = I₀ · e^(−μx)  |  N(t) = N₀ · e^(−λt)"
     }
+  ],
+
+  physicsHighlights: [
+    { eq: "nλ = 2d sinθ", name: "Bragg X-Işını Kırınım Yasası" },
+    { eq: "Ĥψ = Eψ", name: "Zamandan Bağımsız Schrödinger" },
+    { eq: "w(r) = ρ_mol / ρ_cryst = 0.5", name: "Hirshfeld Yüzey Bölümü" },
+    { eq: "E[ρ] = T_s + V_ne + J + E_xc", name: "Kohn–Sham DFT Enerjisi" }
   ],
 
   blogPosts: [

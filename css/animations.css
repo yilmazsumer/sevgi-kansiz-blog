@@ -3,48 +3,77 @@
    ========================================================================== */
 
 @layer animations {
-  @keyframes crystalSpin {
-    0% {
-      transform: rotateX(22deg) rotateY(0deg) rotateZ(8deg);
+  @keyframes loaderOrbitA {
+    from {
+      transform: rotateX(62deg) rotateY(18deg) rotateZ(0deg);
     }
-    50% {
-      transform: rotateX(-16deg) rotateY(180deg) rotateZ(-6deg);
+    to {
+      transform: rotateX(62deg) rotateY(18deg) rotateZ(360deg);
+    }
+  }
+
+  @keyframes loaderOrbitB {
+    from {
+      transform: rotateX(-55deg) rotateY(36deg) rotateZ(0deg);
+    }
+    to {
+      transform: rotateX(-55deg) rotateY(36deg) rotateZ(360deg);
+    }
+  }
+
+  @keyframes loaderOrbitC {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes loaderSweep {
+    0% {
+      transform: translateX(-110%);
     }
     100% {
-      transform: rotateX(22deg) rotateY(360deg) rotateZ(8deg);
+      transform: translateX(230%);
     }
   }
 
-  @keyframes orbitOne {
+  @keyframes ringSlowSpin {
     from {
-      transform: rotateX(68deg) rotateY(22deg) rotateZ(0deg);
+      transform: rotate(0deg);
     }
     to {
-      transform: rotateX(68deg) rotateY(22deg) rotateZ(360deg);
+      transform: rotate(360deg);
     }
   }
 
-  @keyframes orbitTwo {
+  @keyframes xrayPulse {
     from {
-      transform: rotateX(-55deg) rotateY(42deg) rotateZ(0deg);
+      stroke-dashoffset: 28;
     }
     to {
-      transform: rotateX(-55deg) rotateY(42deg) rotateZ(360deg);
+      stroke-dashoffset: 0;
     }
   }
 
-  @keyframes pulseAtom {
+  @keyframes atomFloat {
     0%,
     100% {
-      box-shadow: 0 0 12px var(--crystal-atom-2), 0 0 28px var(--brand-amber-soft);
+      transform: translateY(0px);
     }
     50% {
-      box-shadow: 0 0 22px var(--crystal-atom-2), 0 0 42px var(--brand-amber-soft);
+      transform: translateY(-2.5px);
     }
   }
 
-  .lattice-node--center {
-    animation: pulseAtom 3.2s ease-in-out infinite;
+  @keyframes waveDrift {
+    0% {
+      transform: translateX(-14px);
+    }
+    100% {
+      transform: translateX(14px);
+    }
   }
 
   /* Kaydırma ile Görünüm Animasyonu */
@@ -66,9 +95,14 @@
       scroll-behavior: auto;
     }
 
-    .crystal-scene,
-    .orbital-ring,
-    .lattice-node--center {
+    .orbital-loader__ring,
+    .page-preloader__bar::after,
+    .hero-orbit-ring,
+    .hero-orbit-ring--reverse,
+    .bragg-beam,
+    .bragg-atom,
+    .page-banner__waves path,
+    .physics-wave-divider path {
       animation: none !important;
     }
 
@@ -98,9 +132,14 @@
     }
 
     body::before,
+    .page-preloader,
     .reading-progress-track,
     .site-header,
     .mobile-nav-drawer,
+    .hero-orbit-decor,
+    .bragg-diagram,
+    .physics-wave-divider,
+    .page-banner__waves,
     .hero__actions,
     .filter-toolbar,
     .pub-actions,

@@ -1,5 +1,5 @@
 /**
- * Dr. Öğr. Üyesi Sevgi KANSIZ — Akademik Web & Profesyonel Blog Uygulama Mantığı
+ * Dr. Öğr. Üyesi Sevgi KANSIZ — Çok Sayfalı Akademik Web & Profesyonel Blog Uygulama Mantığı
  */
 
 (function () {
@@ -7,6 +7,15 @@
 
   const DATA = window.SITE_DATA;
   if (!DATA) return;
+
+  const PAGE_LABELS = {
+    "index.html": "Ana Sayfa Yükleniyor...",
+    "hakkimda.html": "Akademik Özgeçmiş Yükleniyor...",
+    "kose-yazilari.html": "Köşe Yazıları & Bilim Blogu Yükleniyor...",
+    "tezler-projeler.html": "Tezler, Projeler & Dersler Yükleniyor...",
+    "makaleler.html": "Makaleler & Yayın Arşivi Yükleniyor...",
+    "iletisim.html": "İletişim & Ballıca Kampüsü Yükleniyor..."
+  };
 
   // Uygulama Durumu
   const state = {
@@ -86,7 +95,66 @@
   }
 
   // ------------------------------------------------------------------------
-  // 1. Tema Sistemi (Açık / Gece / Sepya)
+  // 1. Fizik Temalı Sayfa Geçiş Preloader'ı
+  // ------------------------------------------------------------------------
+  function initPreloader() {
+    const preloader = $("#page-preloader");
+    const statusEl = $("#preloader-status");
+    if (!preloader) return;
+
+    const hidePreloader = () => {
+      preloader.classList.add("is-hidden");
+    };
+
+    // Sayfa açılışında kısa ve akıcı bir kapanış
+    setTimeout(hidePreloader, 240);
+
+    // Tarayıcı geri/ileri önbelleğinden dönüşlerde preloader'ın açık kalmasını önle
+    window.addEventListener("pageshow", () => {
+      hidePreloader();
+    });
+
+    // İç sayfalar arası geçişte preloader'ı tetikle
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest("a[href]");
+      if (!link) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (link.target === "_blank" || link.hasAttribute("download")) return;
+
+      const rawHref = link.getAttribute("href") || "";
+      if (
+        !rawHref ||
+        rawHref.startsWith("#") ||
+        rawHref.startsWith("mailto:") ||
+        rawHref.startsWith("tel:") ||
+        rawHref.startsWith("http://") ||
+        rawHref.startsWith("https://")
+      ) {
+        return;
+      }
+
+      const targetFile = rawHref.split("#")[0].split("?")[0].split("/").pop();
+      if (!targetFile || !targetFile.endsWith(".html")) return;
+
+      const currentFile = window.location.pathname.split("/").pop() || "index.html";
+      if (targetFile === currentFile && !rawHref.includes("?")) {
+        return;
+      }
+
+      e.preventDefault();
+      if (statusEl) {
+        statusEl.textContent = PAGE_LABELS[targetFile] || "Sayfa Yükleniyor...";
+      }
+      preloader.classList.remove("is-hidden");
+
+      setTimeout(() => {
+        window.location.href = rawHref;
+      }, 320);
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // 2. Tema Sistemi (Açık / Gece / Sepya)
   // ------------------------------------------------------------------------
   function applyTheme(theme) {
     state.theme = theme;
@@ -109,7 +177,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 2. Navigasyon, Okuma İlerleme Çubuğu & Mobil Menü
+  // 3. Çok Sayfalı Navigasyon, Okuma İlerleme Çubuğu & Mobil Menü
   // ------------------------------------------------------------------------
   function initScrollAndNav() {
     const header = $("#site-header");
@@ -132,6 +200,19 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
+    // Bulunulan sayfaya göre aktif menü bağlantısını işaretle
+    const currentFile = window.location.pathname.split("/").pop() || "index.html";
+    $$(".nav-links .nav-link, .mobile-nav-drawer .nav-link").forEach((link) => {
+      const hrefFile = (link.getAttribute("href") || "").split("#")[0].split("/").pop();
+      const isActive = hrefFile === currentFile;
+      link.classList.toggle("is-active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+
     if (mobileBtn && mobileDrawer) {
       mobileBtn.addEventListener("click", () => {
         const isOpen = mobileDrawer.classList.toggle("is-open");
@@ -145,30 +226,10 @@
         });
       });
     }
-
-    // Aktif bölüm takibi (IntersectionObserver)
-    const sections = $$("main section[id]");
-    const navLinks = $$(".nav-links .nav-link");
-    if ("IntersectionObserver" in window && sections.length) {
-      const navObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const id = entry.target.getAttribute("id");
-              navLinks.forEach((link) => {
-                link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
-              });
-            }
-          });
-        },
-        { rootMargin: "-35% 0px -55% 0px" }
-      );
-      sections.forEach((sec) => navObserver.observe(sec));
-    }
   }
 
   // ------------------------------------------------------------------------
-  // 3. Scroll Reveal & Animasyonlu Metrik Sayaçları
+  // 4. Scroll Reveal & Animasyonlu Metrik Sayaçları
   // ------------------------------------------------------------------------
   function animateCounter(el, target, suffix) {
     const duration = 1200;
@@ -228,7 +289,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 4. Bento Metrikleri & Uzmanlık Alanları Render
+  // 5. Bento Metrikleri, Uzmanlık Alanları & Fizik Şeridi
   // ------------------------------------------------------------------------
   function renderMetricsAndSpecialties() {
     const metricsHost = $("#metrics-grid");
@@ -254,10 +315,96 @@
         .map((sp) => `<span class="badge badge--teal">${escapeHTML(sp)}</span>`)
         .join("");
     }
+
+    const ribbonHost = $("#physics-ribbon");
+    if (ribbonHost && DATA.physicsHighlights) {
+      ribbonHost.innerHTML = DATA.physicsHighlights
+        .map(
+          (item) => `
+          <div class="physics-ribbon__item">
+            <span class="physics-ribbon__eq">${escapeHTML(item.eq)}</span>
+            <span class="physics-ribbon__name">${escapeHTML(item.name)}</span>
+          </div>
+        `
+        )
+        .join("");
+    }
   }
 
   // ------------------------------------------------------------------------
-  // 5. Köşe Yazıları (Blog) Render, Filtreleme & Okuyucu Modalı
+  // 6. Ana Sayfa Özet Kartları (Son Köşe Yazıları & Seçilmiş Yayınlar)
+  // ------------------------------------------------------------------------
+  function renderBlogCardHTML(post) {
+    return `
+      <div class="blog-card-wrapper">
+        <article class="blog-card">
+          <div class="blog-card__meta-row">
+            <span class="badge badge--teal">${escapeHTML(post.category)}</span>
+            <span>${escapeHTML(post.date)} • ${escapeHTML(post.readTime)}</span>
+          </div>
+          <h3 class="blog-card__title font-serif">${escapeHTML(post.title)}</h3>
+          <p class="blog-card__excerpt">${escapeHTML(post.excerpt)}</p>
+          <div class="blog-card__footer">
+            <div class="flex-wrap">
+              ${post.tags
+                .slice(0, 2)
+                .map((t) => `<span class="badge badge--neutral">${escapeHTML(t)}</span>`)
+                .join("")}
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm" data-open-post="${post.id}">
+              Yazıyı Oku →
+            </button>
+          </div>
+        </article>
+      </div>
+    `;
+  }
+
+  function renderPublicationCardHTML(pub) {
+    return `
+      <div class="pub-item-container">
+        <article class="pub-card">
+          <div class="pub-card__header">
+            <div>
+              <span class="pub-year-badge">${pub.year}</span>
+            </div>
+            <div>
+              <div class="flex-wrap" style="margin-bottom: 0.35rem;">
+                <span class="badge badge--teal">${escapeHTML(pub.type)}</span>
+                <span class="badge badge--amber">${escapeHTML(pub.topic)}</span>
+              </div>
+              <h3 class="pub-title">${escapeHTML(pub.title)}</h3>
+              <div class="pub-authors">${highlightAuthor(pub.authors)}</div>
+              <div class="pub-journal">${escapeHTML(pub.journal)}</div>
+            </div>
+            <div class="pub-actions">
+              <button type="button" class="btn btn--secondary btn--sm" data-toggle-abs="${pub.id}">Özet</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-copy-apa="${pub.id}">APA Kopyala</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-copy-bib="${pub.id}">BibTeX</button>
+            </div>
+          </div>
+          <div class="pub-abstract hidden" id="abs-${pub.id}">
+            <strong>Çalışma Özeti:</strong> ${escapeHTML(pub.abstract)}
+          </div>
+        </article>
+      </div>
+    `;
+  }
+
+  function renderHomeHighlights() {
+    const homePostsHost = $("#home-latest-posts");
+    if (homePostsHost) {
+      homePostsHost.innerHTML = DATA.blogPosts.slice(0, 3).map(renderBlogCardHTML).join("");
+    }
+
+    const homePubsHost = $("#home-latest-pubs");
+    if (homePubsHost) {
+      homePubsHost.innerHTML = DATA.publications.slice(0, 4).map(renderPublicationCardHTML).join("");
+    }
+  }
+
+  // ------------------------------------------------------------------------
+  // 7. Köşe Yazıları Sayfası Render, Filtreleme & Okuyucu Modalı
   // ------------------------------------------------------------------------
   function getFilteredPosts() {
     const q = state.blogSearch.trim().toLowerCase();
@@ -350,33 +497,7 @@
         return;
       }
 
-      gridHost.innerHTML = posts
-        .map(
-          (post) => `
-          <div class="blog-card-wrapper">
-            <article class="blog-card">
-              <div class="blog-card__meta-row">
-                <span class="badge badge--teal">${escapeHTML(post.category)}</span>
-                <span>${escapeHTML(post.date)} • ${escapeHTML(post.readTime)}</span>
-              </div>
-              <h3 class="blog-card__title font-serif">${escapeHTML(post.title)}</h3>
-              <p class="blog-card__excerpt">${escapeHTML(post.excerpt)}</p>
-              <div class="blog-card__footer">
-                <div class="flex-wrap">
-                  ${post.tags
-                    .slice(0, 2)
-                    .map((t) => `<span class="badge badge--neutral">${escapeHTML(t)}</span>`)
-                    .join("")}
-                </div>
-                <button type="button" class="btn btn--ghost btn--sm" data-open-post="${post.id}">
-                  Yazıyı Oku →
-                </button>
-              </div>
-            </article>
-          </div>
-        `
-        )
-        .join("");
+      gridHost.innerHTML = posts.map(renderBlogCardHTML).join("");
     }
   }
 
@@ -505,7 +626,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 6. Akademik Geçmiş, Tezler & Projeler Render
+  // 8. Akademik Geçmiş, Tezler & Projeler Render
   // ------------------------------------------------------------------------
   function renderTimelineThesesProjects() {
     const timelineHost = $("#academic-timeline");
@@ -585,7 +706,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 7. Makaleler & Yayın Kütüphanesi (Arama, Filtreleme, APA & BibTeX Kopyala)
+  // 9. Makaleler & Yayın Kütüphanesi (Arama, Filtreleme, APA & BibTeX Kopyala)
   // ------------------------------------------------------------------------
   function getFilteredPublications() {
     const q = state.pubSearch.trim().toLowerCase();
@@ -660,38 +781,7 @@
       return;
     }
 
-    listHost.innerHTML = filtered
-      .map(
-        (pub) => `
-        <div class="pub-item-container">
-          <article class="pub-card">
-            <div class="pub-card__header">
-              <div>
-                <span class="pub-year-badge">${pub.year}</span>
-              </div>
-              <div>
-                <div class="flex-wrap" style="margin-bottom: 0.35rem;">
-                  <span class="badge badge--teal">${escapeHTML(pub.type)}</span>
-                  <span class="badge badge--amber">${escapeHTML(pub.topic)}</span>
-                </div>
-                <h3 class="pub-title">${escapeHTML(pub.title)}</h3>
-                <div class="pub-authors">${highlightAuthor(pub.authors)}</div>
-                <div class="pub-journal">${escapeHTML(pub.journal)}</div>
-              </div>
-              <div class="pub-actions">
-                <button type="button" class="btn btn--secondary btn--sm" data-toggle-abs="${pub.id}">Özet</button>
-                <button type="button" class="btn btn--ghost btn--sm" data-copy-apa="${pub.id}">APA Kopyala</button>
-                <button type="button" class="btn btn--ghost btn--sm" data-copy-bib="${pub.id}">BibTeX</button>
-              </div>
-            </div>
-            <div class="pub-abstract hidden" id="abs-${pub.id}">
-              <strong>Çalışma Özeti:</strong> ${escapeHTML(pub.abstract)}
-            </div>
-          </article>
-        </div>
-      `
-      )
-      .join("");
+    listHost.innerHTML = filtered.map(renderPublicationCardHTML).join("");
   }
 
   function initPublicationsEvents() {
@@ -703,41 +793,39 @@
       });
     }
 
-    const listHost = $("#publications-list");
-    if (listHost) {
-      listHost.addEventListener("click", (e) => {
-        const absBtn = e.target.closest("[data-toggle-abs]");
-        if (absBtn) {
-          const absEl = $(`#abs-${absBtn.dataset.toggleAbs}`);
-          if (absEl) {
-            const isHidden = absEl.classList.toggle("hidden");
-            absBtn.textContent = isHidden ? "Özet" : "Özeti Gizle";
-          }
-          return;
+    // Sayfa genelindeki yayın aksiyonlarını (Özet, APA, BibTeX) yakala — Ana sayfa dahil
+    document.addEventListener("click", (e) => {
+      const absBtn = e.target.closest("[data-toggle-abs]");
+      if (absBtn) {
+        const absEl = $(`#abs-${absBtn.dataset.toggleAbs}`);
+        if (absEl) {
+          const isHidden = absEl.classList.toggle("hidden");
+          absBtn.textContent = isHidden ? "Özet" : "Özeti Gizle";
         }
+        return;
+      }
 
-        const apaBtn = e.target.closest("[data-copy-apa]");
-        if (apaBtn) {
-          const pub = DATA.publications.find((p) => p.id === apaBtn.dataset.copyApa);
-          if (pub) {
-            copyText(pub.apa, "APA 7. baskı kaynakça metni panoya kopyalandı.");
-          }
-          return;
+      const apaBtn = e.target.closest("[data-copy-apa]");
+      if (apaBtn) {
+        const pub = DATA.publications.find((p) => p.id === apaBtn.dataset.copyApa);
+        if (pub) {
+          copyText(pub.apa, "APA 7. baskı kaynakça metni panoya kopyalandı.");
         }
+        return;
+      }
 
-        const bibBtn = e.target.closest("[data-copy-bib]");
-        if (bibBtn) {
-          const pub = DATA.publications.find((p) => p.id === bibBtn.dataset.copyBib);
-          if (pub) {
-            copyText(buildBibtex(pub), "BibTeX kaydı panoya kopyalandı.");
-          }
+      const bibBtn = e.target.closest("[data-copy-bib]");
+      if (bibBtn) {
+        const pub = DATA.publications.find((p) => p.id === bibBtn.dataset.copyBib);
+        if (pub) {
+          copyText(buildBibtex(pub), "BibTeX kaydı panoya kopyalandı.");
         }
-      });
-    }
+      }
+    });
   }
 
   // ------------------------------------------------------------------------
-  // 8. Dersler + İletişim Formu + Yazdırma
+  // 10. Dersler + İletişim Formu + Yazdırma
   // ------------------------------------------------------------------------
   function renderCourses() {
     const coursesHost = $("#courses-grid");
@@ -745,13 +833,14 @@
       coursesHost.innerHTML = DATA.courses
         .map(
           (c) => `
-          <article class="card">
-            <div class="flex-wrap" style="justify-content: space-between; margin-bottom: 0.5rem;">
+          <article class="card" style="display: flex; flex-direction: column; gap: 0.45rem;">
+            <div class="flex-wrap" style="justify-content: space-between;">
               <span class="badge badge--teal font-mono">${escapeHTML(c.code)}</span>
               <span style="font-size: var(--text-xs); color: var(--text-muted);">${escapeHTML(c.level)}</span>
             </div>
-            <h3 class="font-serif" style="font-size: 1.25rem; margin-bottom: 0.45rem;">${escapeHTML(c.name)}</h3>
+            <h3 class="font-serif" style="font-size: 1.25rem;">${escapeHTML(c.name)}</h3>
             <p style="font-size: var(--text-sm);">${escapeHTML(c.desc)}</p>
+            ${c.formula ? `<div class="course-formula">${escapeHTML(c.formula)}</div>` : ""}
           </article>
         `
         )
@@ -790,9 +879,11 @@
   // Başlatma
   // ------------------------------------------------------------------------
   document.addEventListener("DOMContentLoaded", () => {
+    initPreloader();
     initTheme();
     initScrollAndNav();
     renderMetricsAndSpecialties();
+    renderHomeHighlights();
     renderBlogSection();
     initBlogEvents();
     renderTimelineThesesProjects();
