@@ -67,6 +67,15 @@
     }
   }
 
+  @keyframes logoOrbitSpin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
   @keyframes waveDrift {
     0% {
       transform: translateX(-14px);
@@ -97,6 +106,8 @@
 
     .orbital-loader__ring,
     .page-preloader__bar::after,
+    .brand__logo-orbit,
+    .brand__logo-orbit--alt,
     .hero-orbit-ring,
     .hero-orbit-ring--reverse,
     .bragg-beam,

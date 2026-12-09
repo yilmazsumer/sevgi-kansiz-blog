@@ -8,7 +8,7 @@
      ------------------------------------------------------------------------ */
   .site-header {
     position: fixed;
-    top: 3px;
+    top: 4px;
     left: 0;
     right: 0;
     z-index: var(--z-header);
@@ -39,29 +39,49 @@
     min-width: 0;
   }
 
-  .brand__monogram {
-    width: 2.5rem;
-    height: 2.5rem;
+  .brand__logo {
+    width: 2.7rem;
+    height: 2.7rem;
     border-radius: var(--radius-md);
-    background: linear-gradient(135deg, var(--brand-navy), var(--brand-teal));
-    color: var(--text-inverse);
+    background: radial-gradient(circle at 30% 25%, var(--brand-teal-soft), var(--bg-elevated) 72%);
+    border: 1px solid var(--border-accent);
     display: grid;
     place-items: center;
-    font-family: var(--font-serif);
-    font-weight: 700;
-    font-size: 1.1rem;
     flex-shrink: 0;
     box-shadow: var(--shadow-xs);
     position: relative;
     overflow: hidden;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
   }
 
-  .brand__monogram::after {
-    content: "";
-    position: absolute;
-    inset: 2px;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: calc(var(--radius-md) - 2px);
+  .brand:hover .brand__logo {
+    transform: scale(1.05);
+    border-color: var(--brand-teal);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .brand__logo svg {
+    width: 2.15rem;
+    height: 2.15rem;
+    display: block;
+  }
+
+  .brand__logo-orbit {
+    transform-origin: 24px 24px;
+    animation: logoOrbitSpin 16s linear infinite;
+  }
+
+  .brand__logo-orbit--alt {
+    transform-origin: 24px 24px;
+    animation: logoOrbitSpin 22s linear infinite reverse;
+  }
+
+  .brand:hover .brand__logo-orbit {
+    animation-duration: 5s;
+  }
+
+  .brand:hover .brand__logo-orbit--alt {
+    animation-duration: 7s;
   }
 
   .brand__text {
