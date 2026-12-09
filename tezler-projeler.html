@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="css/animations.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Ana içeriğe atla</a>
+  <a class="skip-link" href="#main-content" data-i18n="common.skip">Ana içeriğe atla</a>
 
   <div class="page-preloader" id="page-preloader" role="status" aria-live="polite">
     <div class="page-preloader__inner">
@@ -33,7 +33,7 @@
         <span class="orbital-loader__ring orbital-loader__ring--2"></span>
         <span class="orbital-loader__ring orbital-loader__ring--3"></span>
       </div>
-      <div class="page-preloader__title">Dr. Öğr. Üyesi Sevgi KANSIZ</div>
+      <div class="page-preloader__title" data-i18n="brand.name">Dr. Öğr. Üyesi Sevgi KANSIZ</div>
       <div class="page-preloader__status" id="preloader-status">Tezler, Projeler &amp; Dersler Yükleniyor...</div>
       <div class="page-preloader__bar" aria-hidden="true"></div>
     </div>
@@ -62,25 +62,30 @@
           </svg>
         </div>
         <div class="brand__text">
-          <span class="brand__name">Dr. Öğr. Üyesi Sevgi KANSIZ</span>
-          <span class="brand__sub">Samsun Üniversitesi • Temel Bilimler Bölümü</span>
+          <span class="brand__name" data-i18n="brand.name">Dr. Öğr. Üyesi Sevgi KANSIZ</span>
+          <span class="brand__sub" data-i18n="brand.sub">Samsun Üniversitesi • Temel Bilimler Bölümü</span>
         </div>
       </a>
 
       <nav class="nav-links" aria-label="Ana Menü">
-        <a class="nav-link" href="index.html">Ana Sayfa</a>
-        <a class="nav-link" href="hakkimda.html">Özgeçmiş</a>
-        <a class="nav-link" href="kose-yazilari.html">Köşe Yazıları</a>
-        <a class="nav-link" href="tezler-projeler.html">Tez &amp; Projeler</a>
-        <a class="nav-link" href="makaleler.html">Makaleler</a>
-        <a class="nav-link" href="iletisim.html">İletişim</a>
+        <a class="nav-link" href="index.html" data-i18n="nav.home">Ana Sayfa</a>
+        <a class="nav-link" href="hakkimda.html" data-i18n="nav.about">Özgeçmiş</a>
+        <a class="nav-link" href="kose-yazilari.html" data-i18n="nav.blog">Köşe Yazıları</a>
+        <a class="nav-link" href="tezler-projeler.html" data-i18n="nav.theses">Tez &amp; Projeler</a>
+        <a class="nav-link" href="makaleler.html" data-i18n="nav.articles">Makaleler</a>
+        <a class="nav-link" href="iletisim.html" data-i18n="nav.contact">İletişim</a>
       </nav>
 
       <div class="nav-actions">
+        <div class="lang-switcher" role="group" aria-label="Dil Seçimi">
+          <button type="button" class="lang-btn" data-lang-target="tr" aria-pressed="true">TR</button>
+          <button type="button" class="lang-btn" data-lang-target="en" aria-pressed="false">EN</button>
+        </div>
+
         <div class="theme-switcher" role="group" aria-label="Tema Seçici">
-          <button type="button" class="theme-btn" data-theme-target="light" aria-pressed="true">Açık</button>
-          <button type="button" class="theme-btn" data-theme-target="dark" aria-pressed="false">Gece</button>
-          <button type="button" class="theme-btn" data-theme-target="sepia" aria-pressed="false">Sepya</button>
+          <button type="button" class="theme-btn" data-theme-target="light" aria-pressed="true" data-i18n="theme.light">Açık</button>
+          <button type="button" class="theme-btn" data-theme-target="dark" aria-pressed="false" data-i18n="theme.dark">Gece</button>
+          <button type="button" class="theme-btn" data-theme-target="sepia" aria-pressed="false" data-i18n="theme.sepia">Sepya</button>
         </div>
 
         <button
@@ -102,12 +107,12 @@
   </header>
 
   <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobil Gezinti Menüsü">
-    <a class="nav-link" href="index.html">Ana Sayfa</a>
-    <a class="nav-link" href="hakkimda.html">Akademik Özgeçmiş</a>
-    <a class="nav-link" href="kose-yazilari.html">Köşe Yazıları &amp; Bilim Blogu</a>
-    <a class="nav-link" href="tezler-projeler.html">Tezler, Projeler &amp; Dersler</a>
-    <a class="nav-link" href="makaleler.html">Makaleler &amp; Bildiriler</a>
-    <a class="nav-link" href="iletisim.html">İletişim &amp; Ballıca Kampüsü</a>
+    <a class="nav-link" href="index.html" data-i18n="nav.home">Ana Sayfa</a>
+    <a class="nav-link" href="hakkimda.html" data-i18n="nav.aboutFull">Akademik Özgeçmiş</a>
+    <a class="nav-link" href="kose-yazilari.html" data-i18n="nav.blogFull">Köşe Yazıları &amp; Bilim Blogu</a>
+    <a class="nav-link" href="tezler-projeler.html" data-i18n="nav.thesesFull">Tezler, Projeler &amp; Dersler</a>
+    <a class="nav-link" href="makaleler.html" data-i18n="nav.articlesFull">Makaleler &amp; Bildiriler</a>
+    <a class="nav-link" href="iletisim.html" data-i18n="nav.contactFull">İletişim &amp; Ballıca Kampüsü</a>
   </nav>
 
   <main id="main-content">
@@ -120,18 +125,18 @@
       <div class="container page-banner__grid">
         <div>
           <div class="page-banner__breadcrumb">
-            <a href="index.html">Ana Sayfa</a>
+            <a href="index.html" data-i18n="nav.home">Ana Sayfa</a>
             <span>/</span>
-            <span>Tezler, Projeler &amp; Dersler</span>
+            <span data-i18n="theses.crumb">Tezler, Projeler &amp; Dersler</span>
           </div>
-          <h1 class="page-banner__title">Tezler, Araştırma Projeleri &amp; Dersler</h1>
-          <p class="section-desc">
+          <h1 class="page-banner__title" data-i18n="theses.title">Tezler, Araştırma Projeleri &amp; Dersler</h1>
+          <p class="section-desc" data-i18n="theses.desc">
             Ondokuz Mayıs Üniversitesi’nde tamamlanan lisansüstü tezler, yürütülen BAP ve uluslararası araştırma hatları ile Samsun Üniversitesi Ballıca Kampüsü’nde verilen lisans fizik dersleri.
           </p>
         </div>
 
         <div class="physics-formula-pill">
-          <span class="physics-formula-pill__label">Kohn–Sham DFT Yaklaşımı</span>
+          <span class="physics-formula-pill__label" data-i18n="theses.eqLabel">Kohn–Sham DFT Yaklaşımı</span>
           <span class="physics-formula-pill__eq">Ĥψ = Eψ  |  E[ρ] = Tₛ + Vₙₑ + J + Eₓc</span>
         </div>
       </div>
@@ -141,9 +146,9 @@
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__meta">
-            <span class="section-eyebrow">Lisansüstü Çalışmalar</span>
-            <h2 class="section-title">Tamamlanan Lisansüstü Tezler</h2>
-            <p class="section-desc">
+            <span class="section-eyebrow" data-i18n="theses.eyebrow">Lisansüstü Çalışmalar</span>
+            <h2 class="section-title" data-i18n="theses.sectionTitle">Tamamlanan Lisansüstü Tezler</h2>
+            <p class="section-desc" data-i18n="theses.sectionDesc">
               Dikarboksilik asit komplekslerinin deneysel/teorik kristal yapısı ve benzen molekülünün kuramsal titreşim analizi üzerine yüksek lisans ve doktora tezleri.
             </p>
           </div>
@@ -190,16 +195,12 @@
             </h3>
             <div class="physics-model-stage">
               <svg viewBox="0 0 260 160" width="240" height="150" fill="none" role="img" aria-label="HOMO LUMO enerji seviyeleri geçiş diyagramı">
-                <!-- LUMO Seviyesi -->
                 <line x1="54" y1="42" x2="206" y2="42" stroke="var(--brand-amber)" stroke-width="2.5" stroke-dasharray="6 4" />
                 <text x="20" y="46" fill="var(--brand-amber)" font-family="monospace" font-size="11" font-weight="700">LUMO</text>
-                <!-- HOMO Seviyesi -->
                 <line x1="54" y1="118" x2="206" y2="118" stroke="var(--brand-teal)" stroke-width="2.5" />
                 <text x="20" y="122" fill="var(--brand-teal)" font-family="monospace" font-size="11" font-weight="700">HOMO</text>
-                <!-- Geçiş Oku ve Foton -->
                 <line x1="130" y1="108" x2="130" y2="54" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="3 3" />
                 <text x="142" y="84" fill="var(--text-muted)" font-family="monospace" font-size="11">hν = ΔE</text>
-                <!-- Uyarılan Elektron -->
                 <circle class="homo-lumo-electron" cx="130" cy="112" r="7" fill="var(--brand-amber)" />
                 <circle cx="102" cy="118" r="5" fill="var(--brand-teal)" />
                 <circle cx="158" cy="118" r="5" fill="var(--brand-teal)" />
@@ -224,9 +225,9 @@
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__meta">
-            <span class="section-eyebrow">Bilimsel Araştırma Programları</span>
-            <h2 class="section-title">Yürütülen Projeler ve Uluslararası İş Birlikleri</h2>
-            <p class="section-desc">
+            <span class="section-eyebrow" data-i18n="theses.projEyebrow">Bilimsel Araştırma Programları</span>
+            <h2 class="section-title" data-i18n="theses.projTitle">Yürütülen Projeler ve Uluslararası İş Birlikleri</h2>
+            <p class="section-desc" data-i18n="theses.projDesc">
               Schiff bazlarının sentezi, karakterizasyonu, hesaplamalı kuantum kimyası ve biyoaktif koordinasyon kompleksleri üzerine sürdürülen araştırmalar.
             </p>
           </div>
@@ -240,9 +241,9 @@
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__meta">
-            <span class="section-eyebrow">Eğitim &amp; Laboratuvar</span>
-            <h2 class="section-title">Ballıca Kampüsü’nde Verdiği Lisans Dersleri</h2>
-            <p class="section-desc">
+            <span class="section-eyebrow" data-i18n="theses.courseEyebrow">Eğitim &amp; Laboratuvar</span>
+            <h2 class="section-title" data-i18n="theses.courseTitle">Ballıca Kampüsü’nde Verdiği Lisans Dersleri</h2>
+            <p class="section-desc" data-i18n="theses.courseDesc">
               Mühendislik ve Doğa Bilimleri Fakültesi öğrencileri için yürütülen teorik fizik ve uygulamalı laboratuvar dersleri.
             </p>
           </div>
@@ -257,23 +258,23 @@
     <div class="container">
       <div class="footer-compact">
         <div>
-          <strong class="font-serif" style="font-size: 1.05rem;">Dr. Öğr. Üyesi Sevgi KANSIZ</strong>
-          <div style="font-size: var(--text-xs); color: var(--text-muted);">
+          <strong class="font-serif" style="font-size: 1.05rem;" data-i18n="brand.name">Dr. Öğr. Üyesi Sevgi KANSIZ</strong>
+          <div style="font-size: var(--text-xs); color: var(--text-muted);" data-i18n="footer.sub">
             Samsun Üniversitesi • Temel Bilimler Bölümü • Ballıca Kampüsü
           </div>
         </div>
         <nav class="footer-compact__links" aria-label="Alt Menü">
-          <a href="index.html">Ana Sayfa</a>
-          <a href="hakkimda.html">Özgeçmiş</a>
-          <a href="kose-yazilari.html">Köşe Yazıları</a>
-          <a href="makaleler.html">Makaleler</a>
-          <a href="iletisim.html">İletişim</a>
+          <a href="index.html" data-i18n="nav.home">Ana Sayfa</a>
+          <a href="hakkimda.html" data-i18n="nav.about">Özgeçmiş</a>
+          <a href="kose-yazilari.html" data-i18n="nav.blog">Köşe Yazıları</a>
+          <a href="makaleler.html" data-i18n="nav.articles">Makaleler</a>
+          <a href="iletisim.html" data-i18n="nav.contact">İletişim</a>
           <a href="https://avesis.samsun.edu.tr/sevgi.kansiz" target="_blank" rel="noopener noreferrer">AVESİS ↗</a>
           <a href="https://orcid.org/0000-0002-8433-7975" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
         </nav>
       </div>
       <div style="padding-top: 0.75rem; border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; font-size: var(--text-xs); color: var(--text-muted);">
-        <span>© 2026 Dr. Öğr. Üyesi Sevgi KANSIZ</span>
+        <span data-i18n="footer.copy">© 2026 Dr. Öğr. Üyesi Sevgi KANSIZ</span>
         <span>sevgi.kansiz@samsun.edu.tr</span>
       </div>
     </div>

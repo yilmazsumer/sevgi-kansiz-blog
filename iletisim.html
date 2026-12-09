@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="css/animations.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Ana içeriğe atla</a>
+  <a class="skip-link" href="#main-content" data-i18n="common.skip">Ana içeriğe atla</a>
 
   <div class="page-preloader" id="page-preloader" role="status" aria-live="polite">
     <div class="page-preloader__inner">
@@ -33,7 +33,7 @@
         <span class="orbital-loader__ring orbital-loader__ring--2"></span>
         <span class="orbital-loader__ring orbital-loader__ring--3"></span>
       </div>
-      <div class="page-preloader__title">Dr. Öğr. Üyesi Sevgi KANSIZ</div>
+      <div class="page-preloader__title" data-i18n="brand.name">Dr. Öğr. Üyesi Sevgi KANSIZ</div>
       <div class="page-preloader__status" id="preloader-status">İletişim &amp; Ballıca Kampüsü Yükleniyor...</div>
       <div class="page-preloader__bar" aria-hidden="true"></div>
     </div>
@@ -62,25 +62,30 @@
           </svg>
         </div>
         <div class="brand__text">
-          <span class="brand__name">Dr. Öğr. Üyesi Sevgi KANSIZ</span>
-          <span class="brand__sub">Samsun Üniversitesi • Temel Bilimler Bölümü</span>
+          <span class="brand__name" data-i18n="brand.name">Dr. Öğr. Üyesi Sevgi KANSIZ</span>
+          <span class="brand__sub" data-i18n="brand.sub">Samsun Üniversitesi • Temel Bilimler Bölümü</span>
         </div>
       </a>
 
       <nav class="nav-links" aria-label="Ana Menü">
-        <a class="nav-link" href="index.html">Ana Sayfa</a>
-        <a class="nav-link" href="hakkimda.html">Özgeçmiş</a>
-        <a class="nav-link" href="kose-yazilari.html">Köşe Yazıları</a>
-        <a class="nav-link" href="tezler-projeler.html">Tez &amp; Projeler</a>
-        <a class="nav-link" href="makaleler.html">Makaleler</a>
-        <a class="nav-link" href="iletisim.html">İletişim</a>
+        <a class="nav-link" href="index.html" data-i18n="nav.home">Ana Sayfa</a>
+        <a class="nav-link" href="hakkimda.html" data-i18n="nav.about">Özgeçmiş</a>
+        <a class="nav-link" href="kose-yazilari.html" data-i18n="nav.blog">Köşe Yazıları</a>
+        <a class="nav-link" href="tezler-projeler.html" data-i18n="nav.theses">Tez &amp; Projeler</a>
+        <a class="nav-link" href="makaleler.html" data-i18n="nav.articles">Makaleler</a>
+        <a class="nav-link" href="iletisim.html" data-i18n="nav.contact">İletişim</a>
       </nav>
 
       <div class="nav-actions">
+        <div class="lang-switcher" role="group" aria-label="Dil Seçimi">
+          <button type="button" class="lang-btn" data-lang-target="tr" aria-pressed="true">TR</button>
+          <button type="button" class="lang-btn" data-lang-target="en" aria-pressed="false">EN</button>
+        </div>
+
         <div class="theme-switcher" role="group" aria-label="Tema Seçici">
-          <button type="button" class="theme-btn" data-theme-target="light" aria-pressed="true">Açık</button>
-          <button type="button" class="theme-btn" data-theme-target="dark" aria-pressed="false">Gece</button>
-          <button type="button" class="theme-btn" data-theme-target="sepia" aria-pressed="false">Sepya</button>
+          <button type="button" class="theme-btn" data-theme-target="light" aria-pressed="true" data-i18n="theme.light">Açık</button>
+          <button type="button" class="theme-btn" data-theme-target="dark" aria-pressed="false" data-i18n="theme.dark">Gece</button>
+          <button type="button" class="theme-btn" data-theme-target="sepia" aria-pressed="false" data-i18n="theme.sepia">Sepya</button>
         </div>
 
         <button
@@ -102,12 +107,12 @@
   </header>
 
   <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobil Gezinti Menüsü">
-    <a class="nav-link" href="index.html">Ana Sayfa</a>
-    <a class="nav-link" href="hakkimda.html">Akademik Özgeçmiş</a>
-    <a class="nav-link" href="kose-yazilari.html">Köşe Yazıları &amp; Bilim Blogu</a>
-    <a class="nav-link" href="tezler-projeler.html">Tezler, Projeler &amp; Dersler</a>
-    <a class="nav-link" href="makaleler.html">Makaleler &amp; Bildiriler</a>
-    <a class="nav-link" href="iletisim.html">İletişim &amp; Ballıca Kampüsü</a>
+    <a class="nav-link" href="index.html" data-i18n="nav.home">Ana Sayfa</a>
+    <a class="nav-link" href="hakkimda.html" data-i18n="nav.aboutFull">Akademik Özgeçmiş</a>
+    <a class="nav-link" href="kose-yazilari.html" data-i18n="nav.blogFull">Köşe Yazıları &amp; Bilim Blogu</a>
+    <a class="nav-link" href="tezler-projeler.html" data-i18n="nav.thesesFull">Tezler, Projeler &amp; Dersler</a>
+    <a class="nav-link" href="makaleler.html" data-i18n="nav.articlesFull">Makaleler &amp; Bildiriler</a>
+    <a class="nav-link" href="iletisim.html" data-i18n="nav.contactFull">İletişim &amp; Ballıca Kampüsü</a>
   </nav>
 
   <main id="main-content">
@@ -120,18 +125,18 @@
       <div class="container page-banner__grid">
         <div>
           <div class="page-banner__breadcrumb">
-            <a href="index.html">Ana Sayfa</a>
+            <a href="index.html" data-i18n="nav.home">Ana Sayfa</a>
             <span>/</span>
-            <span>İletişim</span>
+            <span data-i18n="contact.crumb">İletişim</span>
           </div>
-          <h1 class="page-banner__title">İletişim &amp; Ballıca Kampüsü</h1>
-          <p class="section-desc">
+          <h1 class="page-banner__title" data-i18n="contact.title">İletişim &amp; Ballıca Kampüsü</h1>
+          <p class="section-desc" data-i18n="contact.desc">
             Ortak bilimsel araştırmalar, kristalografi ve DFT danışmanlığı, lisansüstü çalışmalar ve ders soruları için Samsun Üniversitesi kurumsal iletişim kanalları.
           </p>
         </div>
 
         <div class="physics-formula-pill">
-          <span class="physics-formula-pill__label">Samsun Üniversitesi • Ballıca</span>
+          <span class="physics-formula-pill__label" data-i18n="contact.eqLabel">Samsun Üniversitesi • Ballıca</span>
           <span class="physics-formula-pill__eq">sevgi.kansiz@samsun.edu.tr</span>
         </div>
       </div>
@@ -152,30 +157,31 @@
                 />
               </div>
               <div>
-                <span class="badge badge--teal">Ballıca Kampüsü</span>
+                <span class="badge badge--teal" data-i18n="contact.campusBadge">Ballıca Kampüsü</span>
               </div>
             </div>
 
-            <h2 class="font-serif" style="font-size: var(--text-2xl); margin-bottom: 0.5rem;">
+            <h2 class="font-serif" style="font-size: var(--text-2xl); margin-bottom: 0.5rem;" data-i18n="brand.name">
               Dr. Öğr. Üyesi Sevgi KANSIZ
             </h2>
-            <p style="font-size: var(--text-sm); margin-bottom: 1.25rem;">
+            <p style="font-size: var(--text-sm); margin-bottom: 1.25rem;" data-i18n-html="contact.address">
               Samsun Üniversitesi, Mühendislik ve Doğa Bilimleri Fakültesi,<br />
               Temel Bilimler Bölümü, Ballıca Kampüsü, 19 Mayıs / Samsun
             </p>
 
             <div style="display: grid; gap: 0.75rem; font-size: var(--text-sm); margin-bottom: 1.5rem;">
               <div>
-                <strong>Kurumsal E-posta:</strong>
+                <strong data-i18n="contact.emailLabel">Kurumsal E-posta:</strong>
                 <a href="mailto:sevgi.kansiz@samsun.edu.tr" style="color: var(--brand-teal); font-weight: 600;">
                   sevgi.kansiz@samsun.edu.tr
                 </a>
               </div>
               <div>
-                <strong>Telefon:</strong> +90 (362) 313 0055 — Dahili: 2027 / 1529
+                <strong data-i18n="contact.phoneLabel">Telefon:</strong>
+                <span data-i18n="contact.phoneValue">+90 (362) 313 0055 — Dahili: 2027 / 1529</span>
               </div>
               <div>
-                <strong>AVESİS Profili:</strong>
+                <strong data-i18n="contact.avesisLabel">AVESİS Profili:</strong>
                 <a href="https://avesis.samsun.edu.tr/sevgi.kansiz" target="_blank" rel="noopener noreferrer" style="color: var(--brand-teal);">
                   avesis.samsun.edu.tr/sevgi.kansiz ↗
                 </a>
@@ -189,37 +195,37 @@
             </div>
 
             <div class="flex-wrap">
-              <button type="button" class="btn btn--secondary btn--sm" id="copy-email-btn">E-postayı Kopyala</button>
-              <a class="btn btn--primary btn--sm" href="mailto:sevgi.kansiz@samsun.edu.tr">E-posta Gönder</a>
+              <button type="button" class="btn btn--secondary btn--sm" id="copy-email-btn" data-i18n="contact.copyEmail">E-postayı Kopyala</button>
+              <a class="btn btn--primary btn--sm" href="mailto:sevgi.kansiz@samsun.edu.tr" data-i18n="contact.sendEmail">E-posta Gönder</a>
             </div>
           </article>
 
           <form class="card" id="contact-form">
-            <h2 class="font-serif" style="font-size: var(--text-xl); margin-bottom: 1rem;">
+            <h2 class="font-serif" style="font-size: var(--text-xl); margin-bottom: 1rem;" data-i18n="contact.formTitle">
               Mesaj veya Akademik İş Birliği Talebi
             </h2>
             <div class="form-group">
-              <label class="form-label" for="sender-name">Adınız Soyadınız / Kurumunuz</label>
-              <input class="form-control" id="sender-name" type="text" required placeholder="Örn. Dr. Ali Yılmaz / Samsun Üniversitesi" />
+              <label class="form-label" for="sender-name" data-i18n="contact.nameLabel">Adınız Soyadınız / Kurumunuz</label>
+              <input class="form-control" id="sender-name" type="text" required placeholder="Örn. Dr. Ali Yılmaz / Samsun Üniversitesi" data-i18n-placeholder="contact.namePh" />
             </div>
             <div class="form-group">
-              <label class="form-label" for="sender-email">E-posta Adresiniz</label>
+              <label class="form-label" for="sender-email" data-i18n="contact.emailInputLabel">E-posta Adresiniz</label>
               <input class="form-control" id="sender-email" type="email" required placeholder="ad.soyad@kurum.edu.tr" />
             </div>
             <div class="form-group">
-              <label class="form-label" for="sender-subject">Konu</label>
+              <label class="form-label" for="sender-subject" data-i18n="contact.subjectLabel">Konu</label>
               <select class="form-control" id="sender-subject">
-                <option value="Ortak Araştırma / Yayın İş Birliği">Ortak Araştırma / Yayın İş Birliği</option>
-                <option value="Kristalografi & DFT Danışmanlığı">Kristalografi &amp; DFT Danışmanlığı</option>
-                <option value="Ders & Öğrenci Görüşme Saati">Ders &amp; Öğrenci Görüşme Saati</option>
-                <option value="Köşe Yazısı Hakkında Görüş">Köşe Yazısı Hakkında Görüş</option>
+                <option value="Ortak Araştırma / Yayın İş Birliği" data-i18n="contact.opt1">Ortak Araştırma / Yayın İş Birliği</option>
+                <option value="Kristalografi & DFT Danışmanlığı" data-i18n="contact.opt2">Kristalografi &amp; DFT Danışmanlığı</option>
+                <option value="Ders & Öğrenci Görüşme Saati" data-i18n="contact.opt3">Ders &amp; Öğrenci Görüşme Saati</option>
+                <option value="Köşe Yazısı Hakkında Görüş" data-i18n="contact.opt4">Köşe Yazısı Hakkında Görüş</option>
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label" for="sender-message">Mesajınız</label>
-              <textarea class="form-control" id="sender-message" rows="4" required placeholder="Mesajınızı buraya yazabilirsiniz..."></textarea>
+              <label class="form-label" for="sender-message" data-i18n="contact.msgLabel">Mesajınız</label>
+              <textarea class="form-control" id="sender-message" rows="4" required placeholder="Mesajınızı buraya yazabilirsiniz..." data-i18n-placeholder="contact.msgPh"></textarea>
             </div>
-            <button type="submit" class="btn btn--primary" style="width: 100%;">Mesajı Gönder</button>
+            <button type="submit" class="btn btn--primary" style="width: 100%;" data-i18n="contact.submitBtn">Mesajı Gönder</button>
           </form>
         </div>
       </div>
@@ -230,23 +236,23 @@
     <div class="container">
       <div class="footer-compact">
         <div>
-          <strong class="font-serif" style="font-size: 1.05rem;">Dr. Öğr. Üyesi Sevgi KANSIZ</strong>
-          <div style="font-size: var(--text-xs); color: var(--text-muted);">
+          <strong class="font-serif" style="font-size: 1.05rem;" data-i18n="brand.name">Dr. Öğr. Üyesi Sevgi KANSIZ</strong>
+          <div style="font-size: var(--text-xs); color: var(--text-muted);" data-i18n="footer.sub">
             Samsun Üniversitesi • Temel Bilimler Bölümü • Ballıca Kampüsü
           </div>
         </div>
         <nav class="footer-compact__links" aria-label="Alt Menü">
-          <a href="index.html">Ana Sayfa</a>
-          <a href="hakkimda.html">Özgeçmiş</a>
-          <a href="kose-yazilari.html">Köşe Yazıları</a>
-          <a href="tezler-projeler.html">Tez &amp; Projeler</a>
-          <a href="makaleler.html">Makaleler</a>
+          <a href="index.html" data-i18n="nav.home">Ana Sayfa</a>
+          <a href="hakkimda.html" data-i18n="nav.about">Özgeçmiş</a>
+          <a href="kose-yazilari.html" data-i18n="nav.blog">Köşe Yazıları</a>
+          <a href="tezler-projeler.html" data-i18n="nav.theses">Tez &amp; Projeler</a>
+          <a href="makaleler.html" data-i18n="nav.articles">Makaleler</a>
           <a href="https://avesis.samsun.edu.tr/sevgi.kansiz" target="_blank" rel="noopener noreferrer">AVESİS ↗</a>
           <a href="https://orcid.org/0000-0002-8433-7975" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
         </nav>
       </div>
       <div style="padding-top: 0.75rem; border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; font-size: var(--text-xs); color: var(--text-muted);">
-        <span>© 2026 Dr. Öğr. Üyesi Sevgi KANSIZ</span>
+        <span data-i18n="footer.copy">© 2026 Dr. Öğr. Üyesi Sevgi KANSIZ</span>
         <span>sevgi.kansiz@samsun.edu.tr</span>
       </div>
     </div>

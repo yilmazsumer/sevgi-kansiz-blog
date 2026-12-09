@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="css/animations.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Ana içeriğe atla</a>
+  <a class="skip-link" href="#main-content" data-i18n="common.skip">Ana içeriğe atla</a>
 
   <div class="page-preloader" id="page-preloader" role="status" aria-live="polite">
     <div class="page-preloader__inner">
@@ -33,7 +33,7 @@
         <span class="orbital-loader__ring orbital-loader__ring--2"></span>
         <span class="orbital-loader__ring orbital-loader__ring--3"></span>
       </div>
-      <div class="page-preloader__title">Dr. Öğr. Üyesi Sevgi KANSIZ</div>
+      <div class="page-preloader__title" data-i18n="brand.name">Dr. Öğr. Üyesi Sevgi KANSIZ</div>
       <div class="page-preloader__status" id="preloader-status">Akademik Özgeçmiş Yükleniyor...</div>
       <div class="page-preloader__bar" aria-hidden="true"></div>
     </div>
@@ -62,25 +62,30 @@
           </svg>
         </div>
         <div class="brand__text">
-          <span class="brand__name">Dr. Öğr. Üyesi Sevgi KANSIZ</span>
-          <span class="brand__sub">Samsun Üniversitesi • Temel Bilimler Bölümü</span>
+          <span class="brand__name" data-i18n="brand.name">Dr. Öğr. Üyesi Sevgi KANSIZ</span>
+          <span class="brand__sub" data-i18n="brand.sub">Samsun Üniversitesi • Temel Bilimler Bölümü</span>
         </div>
       </a>
 
       <nav class="nav-links" aria-label="Ana Menü">
-        <a class="nav-link" href="index.html">Ana Sayfa</a>
-        <a class="nav-link" href="hakkimda.html">Özgeçmiş</a>
-        <a class="nav-link" href="kose-yazilari.html">Köşe Yazıları</a>
-        <a class="nav-link" href="tezler-projeler.html">Tez &amp; Projeler</a>
-        <a class="nav-link" href="makaleler.html">Makaleler</a>
-        <a class="nav-link" href="iletisim.html">İletişim</a>
+        <a class="nav-link" href="index.html" data-i18n="nav.home">Ana Sayfa</a>
+        <a class="nav-link" href="hakkimda.html" data-i18n="nav.about">Özgeçmiş</a>
+        <a class="nav-link" href="kose-yazilari.html" data-i18n="nav.blog">Köşe Yazıları</a>
+        <a class="nav-link" href="tezler-projeler.html" data-i18n="nav.theses">Tez &amp; Projeler</a>
+        <a class="nav-link" href="makaleler.html" data-i18n="nav.articles">Makaleler</a>
+        <a class="nav-link" href="iletisim.html" data-i18n="nav.contact">İletişim</a>
       </nav>
 
       <div class="nav-actions">
+        <div class="lang-switcher" role="group" aria-label="Dil Seçimi">
+          <button type="button" class="lang-btn" data-lang-target="tr" aria-pressed="true">TR</button>
+          <button type="button" class="lang-btn" data-lang-target="en" aria-pressed="false">EN</button>
+        </div>
+
         <div class="theme-switcher" role="group" aria-label="Tema Seçici">
-          <button type="button" class="theme-btn" data-theme-target="light" aria-pressed="true">Açık</button>
-          <button type="button" class="theme-btn" data-theme-target="dark" aria-pressed="false">Gece</button>
-          <button type="button" class="theme-btn" data-theme-target="sepia" aria-pressed="false">Sepya</button>
+          <button type="button" class="theme-btn" data-theme-target="light" aria-pressed="true" data-i18n="theme.light">Açık</button>
+          <button type="button" class="theme-btn" data-theme-target="dark" aria-pressed="false" data-i18n="theme.dark">Gece</button>
+          <button type="button" class="theme-btn" data-theme-target="sepia" aria-pressed="false" data-i18n="theme.sepia">Sepya</button>
         </div>
 
         <button
@@ -102,16 +107,16 @@
   </header>
 
   <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobil Gezinti Menüsü">
-    <a class="nav-link" href="index.html">Ana Sayfa</a>
-    <a class="nav-link" href="hakkimda.html">Akademik Özgeçmiş</a>
-    <a class="nav-link" href="kose-yazilari.html">Köşe Yazıları &amp; Bilim Blogu</a>
-    <a class="nav-link" href="tezler-projeler.html">Tezler, Projeler &amp; Dersler</a>
-    <a class="nav-link" href="makaleler.html">Makaleler &amp; Bildiriler</a>
-    <a class="nav-link" href="iletisim.html">İletişim &amp; Ballıca Kampüsü</a>
+    <a class="nav-link" href="index.html" data-i18n="nav.home">Ana Sayfa</a>
+    <a class="nav-link" href="hakkimda.html" data-i18n="nav.aboutFull">Akademik Özgeçmiş</a>
+    <a class="nav-link" href="kose-yazilari.html" data-i18n="nav.blogFull">Köşe Yazıları &amp; Bilim Blogu</a>
+    <a class="nav-link" href="tezler-projeler.html" data-i18n="nav.thesesFull">Tezler, Projeler &amp; Dersler</a>
+    <a class="nav-link" href="makaleler.html" data-i18n="nav.articlesFull">Makaleler &amp; Bildiriler</a>
+    <a class="nav-link" href="iletisim.html" data-i18n="nav.contactFull">İletişim &amp; Ballıca Kampüsü</a>
   </nav>
 
   <div class="container print-only-header">
-    <h1>Dr. Öğr. Üyesi Sevgi KANSIZ — Akademik Özgeçmiş</h1>
+    <h1 data-i18n="brand.name">Dr. Öğr. Üyesi Sevgi KANSIZ</h1>
     <p>
       Samsun Üniversitesi, Mühendislik ve Doğa Bilimleri Fakültesi, Temel Bilimler Bölümü |
       sevgi.kansiz@samsun.edu.tr | ORCID: 0000-0002-8433-7975
@@ -128,18 +133,18 @@
       <div class="container page-banner__grid">
         <div>
           <div class="page-banner__breadcrumb">
-            <a href="index.html">Ana Sayfa</a>
+            <a href="index.html" data-i18n="nav.home">Ana Sayfa</a>
             <span>/</span>
-            <span>Akademik Özgeçmiş</span>
+            <span data-i18n="about.crumb">Akademik Özgeçmiş</span>
           </div>
-          <h1 class="page-banner__title">Akademik Geçmiş &amp; Biyografi</h1>
-          <p class="section-desc">
+          <h1 class="page-banner__title" data-i18n="about.title">Akademik Geçmiş &amp; Biyografi</h1>
+          <p class="section-desc" data-i18n="about.desc">
             Ondokuz Mayıs Üniversitesi’nden Samsun Üniversitesi Ballıca Kampüsü’ne uzanan eğitim, araştırma ve akademik yönetim kariyeri.
           </p>
         </div>
 
         <div class="physics-formula-pill">
-          <span class="physics-formula-pill__label">Fourier Elektron Yoğunluğu</span>
+          <span class="physics-formula-pill__label" data-i18n="about.eqLabel">Fourier Elektron Yoğunluğu</span>
           <span class="physics-formula-pill__eq">ρ(xyz) = V⁻¹ Σ F(hkl) exp[-2πi(hx+ky+lz)]</span>
         </div>
       </div>
@@ -159,32 +164,32 @@
               />
             </div>
             <div>
-              <div style="font-weight: 700; color: var(--text-primary); font-size: var(--text-sm);">Dr. Öğr. Üyesi Sevgi KANSIZ</div>
-              <div style="font-size: var(--text-xs); color: var(--brand-teal);">Temel Bilimler Bölümü</div>
+              <div style="font-weight: 700; color: var(--text-primary); font-size: var(--text-sm);" data-i18n="brand.name">Dr. Öğr. Üyesi Sevgi KANSIZ</div>
+              <div style="font-size: var(--text-xs); color: var(--brand-teal);" data-i18n="reader.dept">Temel Bilimler Bölümü</div>
             </div>
           </div>
 
-          <span class="section-eyebrow">Biyografi &amp; İdari Görev</span>
-          <h2 class="font-serif" style="font-size: var(--text-2xl); margin-bottom: 0.85rem;">
+          <span class="section-eyebrow" data-i18n="about.bioEyebrow">Biyografi &amp; İdari Görev</span>
+          <h2 class="font-serif" style="font-size: var(--text-2xl); margin-bottom: 0.85rem;" data-i18n="about.bioTitle">
             Akademik Yolculuk
           </h2>
-          <p style="font-size: var(--text-sm); margin-bottom: 1rem;">
+          <p style="font-size: var(--text-sm); margin-bottom: 1rem;" data-i18n="about.bioP1">
             2004 yılında Ondokuz Mayıs Üniversitesi’nde başlayan fizik eğitimi; 2012 yılında yüksek lisans,
             2019 yılında ise dikarboksilik asit komplekslerinin deneysel ve teorik yapısal analizini konu alan doktora derecesiyle taçlandı.
           </p>
-          <p style="font-size: var(--text-sm); margin-bottom: 1.25rem;">
+          <p style="font-size: var(--text-sm); margin-bottom: 1.25rem;" data-i18n-html="about.bioP2">
             2020 yılından bu yana <strong>Samsun Üniversitesi Ballıca Kampüsü</strong>’nde Dr. Öğretim Üyesi olarak görev yapmakta,
             2023–2025 döneminde ise <strong>Temel Bilimler Bölüm Başkan Yardımcılığı</strong> görevini üstlenmiştir.
           </p>
 
           <div style="padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: grid; gap: 0.45rem; font-size: var(--text-xs); margin-bottom: 1.25rem;">
-            <div><strong>Kurum:</strong> Samsun Üniversitesi (MDBF)</div>
-            <div><strong>Bölüm:</strong> Temel Bilimler Bölümü</div>
-            <div><strong>Kampüs:</strong> Ballıca Kampüsü, 19 Mayıs / Samsun</div>
-            <div><strong>E-posta:</strong> sevgi.kansiz@samsun.edu.tr</div>
+            <div data-i18n-html="about.metaInst"><strong>Kurum:</strong> Samsun Üniversitesi (MDBF)</div>
+            <div data-i18n-html="about.metaDept"><strong>Bölüm:</strong> Temel Bilimler Bölümü</div>
+            <div data-i18n-html="about.metaCampus"><strong>Kampüs:</strong> Ballıca Kampüsü, 19 Mayıs / Samsun</div>
+            <div data-i18n-html="about.metaEmail"><strong>E-posta:</strong> sevgi.kansiz@samsun.edu.tr</div>
           </div>
 
-          <button type="button" class="btn btn--primary btn--sm" id="print-cv-btn" style="width: 100%;">
+          <button type="button" class="btn btn--primary btn--sm" id="print-cv-btn" style="width: 100%;" data-i18n="about.printCv">
             Özgeçmişi Yazdır (PDF)
           </button>
         </aside>
@@ -197,11 +202,11 @@
       <div class="container">
         <div class="dual-grid" data-reveal>
           <article class="card">
-            <span class="section-eyebrow">Uzmanlık Alanları</span>
-            <h2 class="font-serif" style="font-size: var(--text-2xl); margin-bottom: 0.85rem;">
+            <span class="section-eyebrow" data-i18n="about.specEyebrow">Uzmanlık Alanları</span>
+            <h2 class="font-serif" style="font-size: var(--text-2xl); margin-bottom: 0.85rem;" data-i18n="about.specTitle">
               Araştırma Disiplinleri &amp; Yöntemler
             </h2>
-            <p style="font-size: var(--text-sm); margin-bottom: 1rem;">
+            <p style="font-size: var(--text-sm); margin-bottom: 1rem;" data-i18n="about.specDesc">
               Deneysel tek kristal X-ışını kırınımı ile kuantum mekaniksel hesaplamaları birleştiren çok disiplinli araştırma yaklaşımı.
             </p>
             <div class="flex-wrap" id="specialties-list"></div>
@@ -209,17 +214,17 @@
 
           <article class="card stanford-card">
             <div>
-              <span class="badge badge--amber">Küresel Bilimsel Başarı</span>
-              <h2 class="stanford-card__title font-serif">
+              <span class="badge badge--amber" data-i18n="home.stanfordBadge">Küresel Bilimsel Başarı</span>
+              <h2 class="stanford-card__title font-serif" data-i18n="about.stanfordTitle">
                 Stanford &amp; Elsevier “Dünyanın En Etkili Bilim İnsanları”
               </h2>
-              <p style="font-size: var(--text-sm);">
+              <p style="font-size: var(--text-sm);" data-i18n="about.stanfordDesc">
                 Yıllık Etki (Single-Year Impact) kategorisinde uluslararası atıf etkisi ve h-indeksi ölçütleriyle listede yer almıştır.
               </p>
             </div>
             <div class="flex-wrap">
-              <a class="btn btn--secondary btn--sm" href="makaleler.html">Makaleleri İncele →</a>
-              <a class="btn btn--ghost btn--sm" href="tezler-projeler.html">Tezler &amp; Projeler →</a>
+              <a class="btn btn--secondary btn--sm" href="makaleler.html" data-i18n="about.seePubs">Makaleleri İncele →</a>
+              <a class="btn btn--ghost btn--sm" href="tezler-projeler.html" data-i18n="about.seeTheses">Tezler &amp; Projeler →</a>
             </div>
           </article>
         </div>
@@ -271,23 +276,23 @@
     <div class="container">
       <div class="footer-compact">
         <div>
-          <strong class="font-serif" style="font-size: 1.05rem;">Dr. Öğr. Üyesi Sevgi KANSIZ</strong>
-          <div style="font-size: var(--text-xs); color: var(--text-muted);">
+          <strong class="font-serif" style="font-size: 1.05rem;" data-i18n="brand.name">Dr. Öğr. Üyesi Sevgi KANSIZ</strong>
+          <div style="font-size: var(--text-xs); color: var(--text-muted);" data-i18n="footer.sub">
             Samsun Üniversitesi • Temel Bilimler Bölümü • Ballıca Kampüsü
           </div>
         </div>
         <nav class="footer-compact__links" aria-label="Alt Menü">
-          <a href="index.html">Ana Sayfa</a>
-          <a href="kose-yazilari.html">Köşe Yazıları</a>
-          <a href="tezler-projeler.html">Tez &amp; Projeler</a>
-          <a href="makaleler.html">Makaleler</a>
-          <a href="iletisim.html">İletişim</a>
+          <a href="index.html" data-i18n="nav.home">Ana Sayfa</a>
+          <a href="kose-yazilari.html" data-i18n="nav.blog">Köşe Yazıları</a>
+          <a href="tezler-projeler.html" data-i18n="nav.theses">Tez &amp; Projeler</a>
+          <a href="makaleler.html" data-i18n="nav.articles">Makaleler</a>
+          <a href="iletisim.html" data-i18n="nav.contact">İletişim</a>
           <a href="https://avesis.samsun.edu.tr/sevgi.kansiz" target="_blank" rel="noopener noreferrer">AVESİS ↗</a>
           <a href="https://orcid.org/0000-0002-8433-7975" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
         </nav>
       </div>
       <div style="padding-top: 0.75rem; border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; font-size: var(--text-xs); color: var(--text-muted);">
-        <span>© 2026 Dr. Öğr. Üyesi Sevgi KANSIZ</span>
+        <span data-i18n="footer.copy">© 2026 Dr. Öğr. Üyesi Sevgi KANSIZ</span>
         <span>sevgi.kansiz@samsun.edu.tr</span>
       </div>
     </div>

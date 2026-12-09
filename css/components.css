@@ -137,7 +137,8 @@
     gap: 0.5rem;
   }
 
-  /* 3'lü Tema Seçici (Açık / Gece / Sepya) */
+  /* Dil (TR / EN) ve Tema (Açık / Gece / Sepya) Seçiciler */
+  .lang-switcher,
   .theme-switcher {
     display: inline-flex;
     align-items: center;
@@ -148,19 +149,32 @@
     gap: 0.15rem;
   }
 
+  .lang-btn,
   .theme-btn {
-    padding: 0.3rem 0.65rem;
-    font-size: 0.75rem;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.74rem;
     font-weight: 600;
     border-radius: var(--radius-full);
     color: var(--text-muted);
     transition: all var(--transition-fast);
   }
 
+  .lang-btn[aria-pressed="true"],
   .theme-btn[aria-pressed="true"] {
     background: var(--bg-elevated);
     color: var(--text-primary);
     box-shadow: var(--shadow-xs);
+  }
+
+  @media (max-width: 600px) {
+    .brand__sub {
+      display: none;
+    }
+    .theme-btn,
+    .lang-btn {
+      padding: 0.25rem 0.48rem;
+      font-size: 0.7rem;
+    }
   }
 
   .mobile-menu-btn {

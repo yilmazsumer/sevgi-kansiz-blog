@@ -1,24 +1,17 @@
 /**
- * Dr. Öğr. Üyesi Sevgi KANSIZ — Çok Sayfalı Akademik Web & Profesyonel Blog Uygulama Mantığı
+ * Dr. Öğr. Üyesi Sevgi KANSIZ — Çok Sayfalı & Çift Dilli (TR/EN) Akademik Web Uygulaması
  */
 
 (function () {
   "use strict";
 
   const DATA = window.SITE_DATA;
-  if (!DATA) return;
-
-  const PAGE_LABELS = {
-    "index.html": "Ana Sayfa Yükleniyor...",
-    "hakkimda.html": "Akademik Özgeçmiş Yükleniyor...",
-    "kose-yazilari.html": "Köşe Yazıları & Bilim Blogu Yükleniyor...",
-    "tezler-projeler.html": "Tezler, Projeler & Dersler Yükleniyor...",
-    "makaleler.html": "Makaleler & Yayın Arşivi Yükleniyor...",
-    "iletisim.html": "İletişim & Ballıca Kampüsü Yükleniyor..."
-  };
+  const I18N = window.I18N;
+  if (!DATA || !I18N) return;
 
   // Uygulama Durumu
   const state = {
+    lang: localStorage.getItem("sk_lang") || "tr",
     theme: localStorage.getItem("sk_theme") || "light",
     blogCategory: "Tümü",
     blogSearch: "",
@@ -29,9 +22,22 @@
     readerFontSize: 1.06
   };
 
-  // DOM Yardımcıları
+  // DOM & Çeviri Yardımcıları
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+
+  function t(key) {
+    const dict = I18N[state.lang] || I18N.tr;
+    return dict[key] ?? I18N.tr[key] ?? key;
+  }
+
+  function pick(obj, field) {
+    if (!obj) return "";
+    if (state.lang === "en" && obj[`${field}En`] !== undefined) {
+      return obj[`${field}En`];
+    }
+    return obj[field];
+  }
 
   function showToast(message) {
     const toast = $("#toast");
@@ -66,7 +72,7 @@
       document.execCommand("copy");
       showToast(successMessage);
     } catch (_) {
-      showToast("Kopyalama desteklenmiyor; metni manuel seçebilirsiniz.");
+      showToast("Kopyalama desteklenmiyor.");
     }
     document.body.removeChild(area);
   }
@@ -102,19 +108,22 @@
     const statusEl = $("#preloader-status");
     if (!preloader) return;
 
+    const currentFile = window.location.pathname.split("/").pop() || "index.html";
+    const dict = I18N[state.lang] || I18N.tr;
+    if (statusEl && dict.preloader) {
+      statusEl.textContent = dict.preloader[currentFile] || dict.preloader.default;
+    }
+
     const hidePreloader = () => {
       preloader.classList.add("is-hidden");
     };
 
-    // Sayfa açılışında kısa ve akıcı bir kapanış
     setTimeout(hidePreloader, 240);
 
-    // Tarayıcı geri/ileri önbelleğinden dönüşlerde preloader'ın açık kalmasını önle
     window.addEventListener("pageshow", () => {
       hidePreloader();
     });
 
-    // İç sayfalar arası geçişte preloader'ı tetikle
     document.addEventListener("click", (e) => {
       const link = e.target.closest("a[href]");
       if (!link) return;
@@ -136,14 +145,15 @@
       const targetFile = rawHref.split("#")[0].split("?")[0].split("/").pop();
       if (!targetFile || !targetFile.endsWith(".html")) return;
 
-      const currentFile = window.location.pathname.split("/").pop() || "index.html";
-      if (targetFile === currentFile && !rawHref.includes("?")) {
+      const activeFile = window.location.pathname.split("/").pop() || "index.html";
+      if (targetFile === activeFile && !rawHref.includes("?")) {
         return;
       }
 
       e.preventDefault();
-      if (statusEl) {
-        statusEl.textContent = PAGE_LABELS[targetFile] || "Sayfa Yükleniyor...";
+      const activeDict = I18N[state.lang] || I18N.tr;
+      if (statusEl && activeDict.preloader) {
+        statusEl.textContent = activeDict.preloader[targetFile] || activeDict.preloader.default;
       }
       preloader.classList.remove("is-hidden");
 
@@ -154,7 +164,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 2. Tema Sistemi (Açık / Gece / Sepya)
+  // 2. Tema & Dil Seçici (TR / EN)
   // ------------------------------------------------------------------------
   function applyTheme(theme) {
     state.theme = theme;
@@ -170,9 +180,71 @@
     $$(".theme-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         applyTheme(btn.dataset.themeTarget);
-        const labels = { light: "Açık Akademik", dark: "Karanlık Laboratuvar", sepia: "Sepya Okuma" };
-        showToast(`${labels[btn.dataset.themeTarget] || ""} teması etkinleştirildi.`);
+        const label = t(`theme.${btn.dataset.themeTarget}`);
+        showToast(state.lang === "en" ? `${label} theme activated.` : `${label} teması etkinleştirildi.`);
       });
+    });
+  }
+
+  function applyLanguage(lang, notify = false) {
+    state.lang = lang === "en" ? "en" : "tr";
+    localStorage.setItem("sk_lang", state.lang);
+    document.documentElement.lang = state.lang;
+
+    $$(".lang-btn").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.langTarget === state.lang));
+    });
+
+    // Sayfa <title> güncelleme
+    const currentFile = window.location.pathname.split("/").pop() || "index.html";
+    const titles = I18N[state.lang]?.pageTitles;
+    if (titles && titles[currentFile]) {
+      document.title = titles[currentFile];
+    }
+
+    // Statik metinler & HTML içerikleri & placeholder'lar
+    $$("[data-i18n]").forEach((el) => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    $$("[data-i18n-html]").forEach((el) => {
+      el.innerHTML = t(el.dataset.i18nHtml);
+    });
+    $$("[data-i18n-placeholder]").forEach((el) => {
+      el.setAttribute("placeholder", t(el.dataset.i18nPlaceholder));
+    });
+
+    // Dinamik bölümleri yeniden render et
+    renderMetricsAndSpecialties();
+    renderHomeHighlights();
+
+    const blogCatHost = $("#blog-categories");
+    if (blogCatHost) delete blogCatHost.dataset.ready;
+    renderBlogSection();
+
+    renderTimelineThesesProjects();
+
+    const pubYearHost = $("#pub-year-filters");
+    if (pubYearHost) delete pubYearHost.dataset.ready;
+    renderPublications();
+
+    renderCourses();
+
+    if (state.activePostId) {
+      openPostModal(state.activePostId);
+    }
+
+    if (notify) {
+      showToast(t("toast.langSwitched"));
+    }
+  }
+
+  function initLanguage() {
+    applyLanguage(state.lang, false);
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".lang-btn[data-lang-target]");
+      if (!btn) return;
+      if (btn.dataset.langTarget === state.lang) return;
+      applyLanguage(btn.dataset.langTarget, true);
     });
   }
 
@@ -200,7 +272,6 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    // Bulunulan sayfaya göre aktif menü bağlantısını işaretle
     const currentFile = window.location.pathname.split("/").pop() || "index.html";
     $$(".nav-links .nav-link, .mobile-nav-drawer .nav-link").forEach((link) => {
       const hrefFile = (link.getAttribute("href") || "").split("#")[0].split("/").pop();
@@ -232,14 +303,15 @@
   // 4. Scroll Reveal & Animasyonlu Metrik Sayaçları
   // ------------------------------------------------------------------------
   function animateCounter(el, target, suffix) {
-    const duration = 1200;
+    const duration = 1100;
     const start = performance.now();
+    const locale = state.lang === "en" ? "en-US" : "tr-TR";
     function tick(now) {
       const elapsed = now - start;
       const progress = Math.min(1, elapsed / duration);
       const eased = 1 - Math.pow(1 - progress, 3);
       const current = Math.round(eased * target);
-      el.textContent = current.toLocaleString("tr-TR") + (suffix || "");
+      el.textContent = current.toLocaleString(locale) + (suffix || "");
       if (progress < 1) {
         requestAnimationFrame(tick);
       }
@@ -254,7 +326,7 @@
     if (!("IntersectionObserver" in window)) {
       revealEls.forEach((el) => el.classList.add("is-visible"));
       counterEls.forEach((el) => {
-        el.textContent = Number(el.dataset.counter).toLocaleString("tr-TR") + (el.dataset.suffix || "");
+        el.textContent = Number(el.dataset.counter).toLocaleString(state.lang === "en" ? "en-US" : "tr-TR") + (el.dataset.suffix || "");
       });
       return;
     }
@@ -301,8 +373,8 @@
           <article class="card metric-card">
             <span class="metric-card__value" data-counter="${m.value}" data-suffix="${m.suffix}">${m.value}${m.suffix}</span>
             <div>
-              <div class="metric-card__label">${escapeHTML(m.label)}</div>
-              <div class="metric-card__sub">${escapeHTML(m.sub)}</div>
+              <div class="metric-card__label">${escapeHTML(pick(m, "label"))}</div>
+              <div class="metric-card__sub">${escapeHTML(pick(m, "sub"))}</div>
             </div>
           </article>
         `
@@ -312,7 +384,8 @@
 
     const specHost = $("#specialties-list");
     if (specHost) {
-      specHost.innerHTML = DATA.specialties
+      const specs = state.lang === "en" && DATA.specialtiesEn ? DATA.specialtiesEn : DATA.specialties;
+      specHost.innerHTML = specs
         .map((sp) => `<span class="badge badge--teal">${escapeHTML(sp)}</span>`)
         .join("");
     }
@@ -324,7 +397,7 @@
           (item) => `
           <div class="physics-ribbon__item">
             <span class="physics-ribbon__eq">${escapeHTML(item.eq)}</span>
-            <span class="physics-ribbon__name">${escapeHTML(item.name)}</span>
+            <span class="physics-ribbon__name">${escapeHTML(pick(item, "name"))}</span>
           </div>
         `
         )
@@ -333,27 +406,27 @@
   }
 
   // ------------------------------------------------------------------------
-  // 6. Ana Sayfa Özet Kartları (Son Köşe Yazıları & Seçilmiş Yayınlar)
+  // 6. Ana Sayfa & Blog Kartı Şablonları
   // ------------------------------------------------------------------------
   function renderBlogCardHTML(post) {
     return `
       <div class="blog-card-wrapper">
         <article class="blog-card">
           <div class="blog-card__meta-row">
-            <span class="badge badge--teal">${escapeHTML(post.category)}</span>
-            <span>${escapeHTML(post.date)} • ${escapeHTML(post.readTime)}</span>
+            <span class="badge badge--teal">${escapeHTML(pick(post, "category"))}</span>
+            <span>${escapeHTML(pick(post, "date"))} • ${escapeHTML(pick(post, "readTime"))}</span>
           </div>
-          <h3 class="blog-card__title font-serif">${escapeHTML(post.title)}</h3>
-          <p class="blog-card__excerpt">${escapeHTML(post.excerpt)}</p>
+          <h3 class="blog-card__title font-serif">${escapeHTML(pick(post, "title"))}</h3>
+          <p class="blog-card__excerpt">${escapeHTML(pick(post, "excerpt"))}</p>
           <div class="blog-card__footer">
             <div class="flex-wrap">
-              ${post.tags
+              ${(state.lang === "en" && post.tagsEn ? post.tagsEn : post.tags)
                 .slice(0, 2)
-                .map((t) => `<span class="badge badge--neutral">${escapeHTML(t)}</span>`)
+                .map((tag) => `<span class="badge badge--neutral">${escapeHTML(tag)}</span>`)
                 .join("")}
             </div>
             <button type="button" class="btn btn--ghost btn--sm" data-open-post="${post.id}">
-              Yazıyı Oku →
+              ${escapeHTML(t("blog.readShort"))}
             </button>
           </div>
         </article>
@@ -371,21 +444,21 @@
             </div>
             <div>
               <div class="flex-wrap" style="margin-bottom: 0.35rem;">
-                <span class="badge badge--teal">${escapeHTML(pub.type)}</span>
-                <span class="badge badge--amber">${escapeHTML(pub.topic)}</span>
+                <span class="badge badge--teal">${escapeHTML(pick(pub, "type"))}</span>
+                <span class="badge badge--amber">${escapeHTML(pick(pub, "topic"))}</span>
               </div>
               <h3 class="pub-title">${escapeHTML(pub.title)}</h3>
               <div class="pub-authors">${highlightAuthor(pub.authors)}</div>
               <div class="pub-journal">${escapeHTML(pub.journal)}</div>
             </div>
             <div class="pub-actions">
-              <button type="button" class="btn btn--secondary btn--sm" data-toggle-abs="${pub.id}">Özet</button>
-              <button type="button" class="btn btn--ghost btn--sm" data-copy-apa="${pub.id}">APA Kopyala</button>
+              <button type="button" class="btn btn--secondary btn--sm" data-toggle-abs="${pub.id}">${escapeHTML(t("pubs.abstractBtn"))}</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-copy-apa="${pub.id}">${escapeHTML(t("pubs.copyApa"))}</button>
               <button type="button" class="btn btn--ghost btn--sm" data-copy-bib="${pub.id}">BibTeX</button>
             </div>
           </div>
           <div class="pub-abstract hidden" id="abs-${pub.id}">
-            <strong>Çalışma Özeti:</strong> ${escapeHTML(pub.abstract)}
+            <strong>${escapeHTML(t("pubs.abstractPrefix"))}</strong> ${escapeHTML(pick(pub, "abstract"))}
           </div>
         </article>
       </div>
@@ -406,11 +479,14 @@
     const q = state.blogSearch.trim().toLowerCase();
     return DATA.blogPosts.filter((post) => {
       const catOk = state.blogCategory === "Tümü" || post.category === state.blogCategory;
+      const titleText = pick(post, "title").toLowerCase();
+      const excerptText = pick(post, "excerpt").toLowerCase();
+      const tagsList = state.lang === "en" && post.tagsEn ? post.tagsEn : post.tags;
       const qOk =
         !q ||
-        post.title.toLowerCase().includes(q) ||
-        post.excerpt.toLowerCase().includes(q) ||
-        post.tags.some((t) => t.toLowerCase().includes(q));
+        titleText.includes(q) ||
+        excerptText.includes(q) ||
+        tagsList.some((tag) => tag.toLowerCase().includes(q));
       return catOk && qOk;
     });
   }
@@ -422,27 +498,37 @@
     const countLabel = $("#blog-count");
 
     if (categoryHost && !categoryHost.dataset.ready) {
-      const cats = ["Tümü", ...new Set(DATA.blogPosts.map((p) => p.category))];
-      categoryHost.innerHTML = cats
-        .map(
-          (cat) => `
-          <button type="button" class="filter-pill ${cat === state.blogCategory ? "is-active" : ""}" data-blog-cat="${escapeHTML(cat)}">
-            ${escapeHTML(cat)}
-          </button>
-        `
-        )
+      const rawCats = ["Tümü", ...new Set(DATA.blogPosts.map((p) => p.category))];
+      categoryHost.innerHTML = rawCats
+        .map((cat) => {
+          let label = cat;
+          if (cat === "Tümü") {
+            label = t("allLabel");
+          } else if (state.lang === "en") {
+            const match = DATA.blogPosts.find((p) => p.category === cat);
+            if (match && match.categoryEn) label = match.categoryEn;
+          }
+          return `
+            <button type="button" class="filter-pill ${cat === state.blogCategory ? "is-active" : ""}" data-blog-cat="${escapeHTML(cat)}">
+              ${escapeHTML(label)}
+            </button>
+          `;
+        })
         .join("");
       categoryHost.dataset.ready = "true";
 
-      categoryHost.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-blog-cat]");
-        if (!btn) return;
-        state.blogCategory = btn.dataset.blogCat;
-        $$("[data-blog-cat]", categoryHost).forEach((b) =>
-          b.classList.toggle("is-active", b.dataset.blogCat === state.blogCategory)
-        );
-        renderBlogSection();
-      });
+      if (!categoryHost.dataset.bound) {
+        categoryHost.dataset.bound = "true";
+        categoryHost.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-blog-cat]");
+          if (!btn) return;
+          state.blogCategory = btn.dataset.blogCat;
+          $$("[data-blog-cat]", categoryHost).forEach((b) =>
+            b.classList.toggle("is-active", b.dataset.blogCat === state.blogCategory)
+          );
+          renderBlogSection();
+        });
+      }
     }
 
     const featured = DATA.blogPosts.find((p) => p.featured) || DATA.blogPosts[0];
@@ -451,31 +537,32 @@
     if (featuredHost && featured) {
       featuredHost.classList.toggle("hidden", !isDefaultView);
       if (isDefaultView) {
+        const fTags = state.lang === "en" && featured.tagsEn ? featured.tagsEn : featured.tags;
         featuredHost.innerHTML = `
           <article class="featured-post">
             <div>
               <div class="flex-wrap">
-                <span class="badge badge--amber">Öne Çıkan Köşe Yazısı</span>
-                <span class="badge badge--teal">${escapeHTML(featured.category)}</span>
+                <span class="badge badge--amber">${escapeHTML(t("blog.featuredBadge"))}</span>
+                <span class="badge badge--teal">${escapeHTML(pick(featured, "category"))}</span>
               </div>
               <h3 class="font-serif" style="font-size: var(--text-2xl); margin-block: 0.75rem;">
-                ${escapeHTML(featured.title)}
+                ${escapeHTML(pick(featured, "title"))}
               </h3>
-              <p style="margin-bottom: 1rem;">${escapeHTML(featured.excerpt)}</p>
+              <p style="margin-bottom: 1rem;">${escapeHTML(pick(featured, "excerpt"))}</p>
               <div class="flex-wrap" style="align-items: center; justify-content: space-between; margin-top: 1.25rem;">
                 <span style="font-size: var(--text-xs); color: var(--text-muted);">
-                  ${escapeHTML(featured.date)} • ${escapeHTML(featured.readTime)}
+                  ${escapeHTML(pick(featured, "date"))} • ${escapeHTML(pick(featured, "readTime"))}
                 </span>
                 <button type="button" class="btn btn--primary" data-open-post="${featured.id}">
-                  Tam Metni Oku →
+                  ${escapeHTML(t("blog.readFull"))}
                 </button>
               </div>
             </div>
             <div class="featured-post__visual">
-              <div style="color: var(--brand-teal); font-weight: 700;">KRİSTALOGRAFİ REFERANS DENKLEMİ</div>
+              <div style="color: var(--brand-teal); font-weight: 700;">${escapeHTML(t("blog.formulaLabel"))}</div>
               <div class="formula-box">${escapeHTML(featured.formula)}</div>
               <div class="flex-wrap">
-                ${featured.tags.map((t) => `<span class="badge badge--neutral">#${escapeHTML(t)}</span>`).join("")}
+                ${fTags.map((tag) => `<span class="badge badge--neutral">#${escapeHTML(tag)}</span>`).join("")}
               </div>
             </div>
           </article>
@@ -489,14 +576,14 @@
       : allMatches;
 
     if (countLabel) {
-      countLabel.textContent = `${allMatches.length} köşe yazısı listeleniyor`;
+      countLabel.textContent = `${allMatches.length} ${t("blog.countSuffix")}`;
     }
 
     if (gridHost) {
       if (!allMatches.length) {
         gridHost.innerHTML = `
           <div class="card" style="grid-column: 1 / -1; text-align: center;">
-            <p>Aradığınız kritere uygun köşe yazısı bulunamadı. Filtreleri sıfırlamayı deneyebilirsiniz.</p>
+            <p>${escapeHTML(t("blog.empty"))}</p>
           </div>
         `;
         return;
@@ -506,7 +593,6 @@
     }
   }
 
-  // Okuyucu Modalı Yönetimi
   function openPostModal(postId) {
     const post = DATA.blogPosts.find((p) => p.id === postId);
     const backdrop = $("#reader-modal-backdrop");
@@ -519,25 +605,26 @@
     if (!post || !backdrop || !contentHost) return;
 
     state.activePostId = postId;
-    if (categoryBadge) categoryBadge.textContent = post.category;
-    if (metaInfo) metaInfo.textContent = `${post.date} • ${post.readTime}`;
+    if (categoryBadge) categoryBadge.textContent = pick(post, "category");
+    if (metaInfo) metaInfo.textContent = `${pick(post, "date")} • ${pick(post, "readTime")}`;
 
+    const tags = state.lang === "en" && post.tagsEn ? post.tagsEn : post.tags;
     contentHost.innerHTML = `
       <article class="reader-article">
         <div class="author-mini">
           <div class="author-mini__avatar">
             <span>SK</span>
-            <img src="${escapeHTML(DATA.profile.photoUrl)}" alt="Dr. Öğr. Üyesi Sevgi KANSIZ" loading="lazy" onerror="this.style.display='none'" />
+            <img src="${escapeHTML(DATA.profile.photoUrl)}" alt="${escapeHTML(t("brand.name"))}" loading="lazy" onerror="this.style.display='none'" />
           </div>
           <div>
-            <div style="font-weight: 700; color: var(--text-primary); font-size: var(--text-sm);">Dr. Öğr. Üyesi Sevgi KANSIZ</div>
-            <div style="font-size: var(--text-xs); color: var(--text-muted);">Samsun Üniversitesi • Temel Bilimler Bölümü</div>
+            <div style="font-weight: 700; color: var(--text-primary); font-size: var(--text-sm);">${escapeHTML(t("brand.name"))}</div>
+            <div style="font-size: var(--text-xs); color: var(--text-muted);">${escapeHTML(t("reader.dept"))}</div>
           </div>
         </div>
-        <h2 class="reader-article__title font-serif">${escapeHTML(post.title)}</h2>
-        ${post.content}
+        <h2 class="reader-article__title font-serif">${escapeHTML(pick(post, "title"))}</h2>
+        ${pick(post, "content")}
         <div class="flex-wrap mt-lg">
-          ${post.tags.map((t) => `<span class="badge badge--teal">#${escapeHTML(t)}</span>`).join("")}
+          ${tags.map((tag) => `<span class="badge badge--teal">#${escapeHTML(tag)}</span>`).join("")}
         </div>
       </article>
     `;
@@ -546,12 +633,12 @@
     if (prevBtn) {
       const prevPost = DATA.blogPosts[(idx - 1 + DATA.blogPosts.length) % DATA.blogPosts.length];
       prevBtn.dataset.targetPost = prevPost.id;
-      prevBtn.textContent = `← ${prevPost.title.slice(0, 26)}...`;
+      prevBtn.textContent = `← ${pick(prevPost, "title").slice(0, 26)}...`;
     }
     if (nextBtn) {
       const nextPost = DATA.blogPosts[(idx + 1) % DATA.blogPosts.length];
       nextBtn.dataset.targetPost = nextPost.id;
-      nextBtn.textContent = `${nextPost.title.slice(0, 26)}... →`;
+      nextBtn.textContent = `${pick(nextPost, "title").slice(0, 26)}... →`;
     }
 
     backdrop.classList.add("is-open");
@@ -624,8 +711,8 @@
       shareBtn.addEventListener("click", () => {
         const post = DATA.blogPosts.find((p) => p.id === state.activePostId);
         if (!post) return;
-        const text = `${post.title} — Dr. Öğr. Üyesi Sevgi KANSIZ (Samsun Üniversitesi)`;
-        copyText(text, "Yazı başlığı ve yazar bilgisi panoya kopyalandı.");
+        const text = `${pick(post, "title")} — ${t("brand.name")}`;
+        copyText(text, t("toast.postCopied"));
       });
     }
   }
@@ -640,10 +727,10 @@
         .map(
           (item) => `
           <article class="timeline-item">
-            <div class="timeline-item__period">${escapeHTML(item.period)}</div>
-            <h3 class="timeline-item__role">${escapeHTML(item.role)}</h3>
-            <div class="timeline-item__org">${escapeHTML(item.org)}</div>
-            <p style="font-size: var(--text-sm);">${escapeHTML(item.desc)}</p>
+            <div class="timeline-item__period">${escapeHTML(pick(item, "period"))}</div>
+            <h3 class="timeline-item__role">${escapeHTML(pick(item, "role"))}</h3>
+            <div class="timeline-item__org">${escapeHTML(pick(item, "org"))}</div>
+            <p style="font-size: var(--text-sm);">${escapeHTML(pick(item, "desc"))}</p>
           </article>
         `
         )
@@ -653,23 +740,25 @@
     const thesesHost = $("#theses-grid");
     if (thesesHost) {
       thesesHost.innerHTML = DATA.theses
-        .map(
-          (t) => `
-          <article class="card thesis-card ${t.id === "phd-thesis" ? "thesis-card--phd" : ""}">
+        .map((th) => {
+          const findings = state.lang === "en" && th.findingsEn ? th.findingsEn : th.findings;
+          const keywords = state.lang === "en" && th.keywordsEn ? th.keywordsEn : th.keywords;
+          return `
+          <article class="card thesis-card ${th.id === "phd-thesis" ? "thesis-card--phd" : ""}">
             <div>
               <div class="flex-wrap" style="justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-                <span class="badge ${t.id === "phd-thesis" ? "badge--amber" : "badge--teal"}">${escapeHTML(t.level)}</span>
-                <span class="pub-year-badge">${escapeHTML(t.year)}</span>
+                <span class="badge ${th.id === "phd-thesis" ? "badge--amber" : "badge--teal"}">${escapeHTML(pick(th, "level"))}</span>
+                <span class="pub-year-badge">${escapeHTML(th.year)}</span>
               </div>
               <h3 class="font-serif" style="font-size: var(--text-xl); margin-bottom: 0.5rem;">
-                “${escapeHTML(t.title)}”
+                “${escapeHTML(pick(th, "title"))}”
               </h3>
               <p style="font-size: var(--text-xs); color: var(--brand-teal); font-weight: 600; margin-bottom: 0.85rem;">
-                ${escapeHTML(t.institution)} • Danışman / Birim: ${escapeHTML(t.advisor)}
+                ${escapeHTML(pick(th, "institution"))} • ${escapeHTML(t("theses.advisorLabel"))} ${escapeHTML(pick(th, "advisor"))}
               </p>
-              <p style="font-size: var(--text-sm); margin-bottom: 1rem;">${escapeHTML(t.summary)}</p>
+              <p style="font-size: var(--text-sm); margin-bottom: 1rem;">${escapeHTML(pick(th, "summary"))}</p>
               <ul style="display: grid; gap: 0.4rem; margin-bottom: 1rem;">
-                ${t.findings
+                ${findings
                   .map(
                     (f) => `<li style="font-size: var(--text-xs); color: var(--text-secondary);">✦ ${escapeHTML(f)}</li>`
                   )
@@ -677,11 +766,11 @@
               </ul>
             </div>
             <div class="flex-wrap">
-              ${t.keywords.map((k) => `<span class="badge badge--neutral">${escapeHTML(k)}</span>`).join("")}
+              ${keywords.map((k) => `<span class="badge badge--neutral">${escapeHTML(k)}</span>`).join("")}
             </div>
           </article>
-        `
-        )
+        `;
+        })
         .join("");
     }
 
@@ -692,17 +781,17 @@
           (pr) => `
           <article class="card">
             <div class="flex-wrap" style="justify-content: space-between; margin-bottom: 0.65rem;">
-              <span class="badge badge--teal">${escapeHTML(pr.type)}</span>
-              <span class="badge badge--amber">${escapeHTML(pr.status)}</span>
+              <span class="badge badge--teal">${escapeHTML(pick(pr, "type"))}</span>
+              <span class="badge badge--amber">${escapeHTML(pick(pr, "status"))}</span>
             </div>
-            <h3 class="font-serif" style="font-size: 1.25rem; margin-bottom: 0.5rem;">${escapeHTML(pr.title)}</h3>
+            <h3 class="font-serif" style="font-size: 1.25rem; margin-bottom: 0.5rem;">${escapeHTML(pick(pr, "title"))}</h3>
             <p style="font-size: var(--text-xs); font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem;">
-              ${escapeHTML(pr.role)}
+              ${escapeHTML(pick(pr, "role"))}
             </p>
             <p style="font-size: var(--text-xs); color: var(--text-muted); margin-bottom: 0.75rem;">
-              ${escapeHTML(pr.team)}
+              ${escapeHTML(pick(pr, "team"))}
             </p>
-            <p style="font-size: var(--text-sm);">${escapeHTML(pr.desc)}</p>
+            <p style="font-size: var(--text-sm);">${escapeHTML(pick(pr, "desc"))}</p>
           </article>
         `
         )
@@ -722,12 +811,13 @@
         (state.pubType === "Makale" && p.type.includes("Makale")) ||
         (state.pubType === "Bildiri" && p.type.includes("Bildiri")) ||
         p.topic === state.pubType;
+      const absText = pick(p, "abstract").toLowerCase();
       const qOk =
         !q ||
         p.title.toLowerCase().includes(q) ||
         p.authors.toLowerCase().includes(q) ||
         p.journal.toLowerCase().includes(q) ||
-        p.abstract.toLowerCase().includes(q);
+        absText.includes(q);
       return yearOk && typeOk && qOk;
     });
   }
@@ -744,22 +834,25 @@
         .map(
           (yr) => `
           <button type="button" class="filter-pill ${yr === state.pubYear ? "is-active" : ""}" data-pub-year="${yr}">
-            ${yr}
+            ${yr === "Tümü" ? escapeHTML(t("allLabel")) : yr}
           </button>
         `
         )
         .join("");
       yearFilterHost.dataset.ready = "true";
 
-      yearFilterHost.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-pub-year]");
-        if (!btn) return;
-        state.pubYear = btn.dataset.pubYear;
-        $$("[data-pub-year]", yearFilterHost).forEach((b) =>
-          b.classList.toggle("is-active", b.dataset.pubYear === state.pubYear)
-        );
-        renderPublications();
-      });
+      if (!yearFilterHost.dataset.bound) {
+        yearFilterHost.dataset.bound = "true";
+        yearFilterHost.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-pub-year]");
+          if (!btn) return;
+          state.pubYear = btn.dataset.pubYear;
+          $$("[data-pub-year]", yearFilterHost).forEach((b) =>
+            b.classList.toggle("is-active", b.dataset.pubYear === state.pubYear)
+          );
+          renderPublications();
+        });
+      }
     }
 
     if (typeFilterSelect && !typeFilterSelect.dataset.ready) {
@@ -772,7 +865,10 @@
 
     const filtered = getFilteredPublications();
     if (countHost) {
-      countHost.textContent = `${filtered.length} seçilmiş yayın gösteriliyor (Toplam AVESİS kaydı: 149+)`;
+      countHost.textContent =
+        state.lang === "en"
+          ? `${filtered.length} selected works shown (Total AVESİS: 149+)`
+          : `${filtered.length} seçilmiş yayın gösteriliyor (Toplam AVESİS kaydı: 149+)`;
     }
 
     if (!listHost) return;
@@ -780,7 +876,7 @@
     if (!filtered.length) {
       listHost.innerHTML = `
         <div class="card" style="text-align: center;">
-          <p>Seçilen yıl veya arama kriteriyle eşleşen yayın bulunamadı.</p>
+          <p>${escapeHTML(t("pubs.empty"))}</p>
         </div>
       `;
       return;
@@ -798,14 +894,13 @@
       });
     }
 
-    // Sayfa genelindeki yayın aksiyonlarını (Özet, APA, BibTeX) yakala — Ana sayfa dahil
     document.addEventListener("click", (e) => {
       const absBtn = e.target.closest("[data-toggle-abs]");
       if (absBtn) {
         const absEl = $(`#abs-${absBtn.dataset.toggleAbs}`);
         if (absEl) {
           const isHidden = absEl.classList.toggle("hidden");
-          absBtn.textContent = isHidden ? "Özet" : "Özeti Gizle";
+          absBtn.textContent = isHidden ? t("pubs.abstractBtn") : t("pubs.hideAbstractBtn");
         }
         return;
       }
@@ -814,7 +909,7 @@
       if (apaBtn) {
         const pub = DATA.publications.find((p) => p.id === apaBtn.dataset.copyApa);
         if (pub) {
-          copyText(pub.apa, "APA 7. baskı kaynakça metni panoya kopyalandı.");
+          copyText(pub.apa, t("toast.apaCopied"));
         }
         return;
       }
@@ -823,7 +918,7 @@
       if (bibBtn) {
         const pub = DATA.publications.find((p) => p.id === bibBtn.dataset.copyBib);
         if (pub) {
-          copyText(buildBibtex(pub), "BibTeX kaydı panoya kopyalandı.");
+          copyText(buildBibtex(pub), t("toast.bibCopied"));
         }
       }
     });
@@ -841,10 +936,10 @@
           <article class="card" style="display: flex; flex-direction: column; gap: 0.45rem;">
             <div class="flex-wrap" style="justify-content: space-between;">
               <span class="badge badge--teal font-mono">${escapeHTML(c.code)}</span>
-              <span style="font-size: var(--text-xs); color: var(--text-muted);">${escapeHTML(c.level)}</span>
+              <span style="font-size: var(--text-xs); color: var(--text-muted);">${escapeHTML(pick(c, "level"))}</span>
             </div>
-            <h3 class="font-serif" style="font-size: 1.25rem;">${escapeHTML(c.name)}</h3>
-            <p style="font-size: var(--text-sm);">${escapeHTML(c.desc)}</p>
+            <h3 class="font-serif" style="font-size: 1.25rem;">${escapeHTML(pick(c, "name"))}</h3>
+            <p style="font-size: var(--text-sm);">${escapeHTML(pick(c, "desc"))}</p>
             ${c.formula ? `<div class="course-formula">${escapeHTML(c.formula)}</div>` : ""}
           </article>
         `
@@ -864,7 +959,7 @@
     const copyEmailBtn = $("#copy-email-btn");
     if (copyEmailBtn) {
       copyEmailBtn.addEventListener("click", () => {
-        copyText(DATA.profile.email, `E-posta kopyalandı: ${DATA.profile.email}`);
+        copyText(DATA.profile.email, `${t("toast.emailCopied")} ${DATA.profile.email}`);
       });
     }
 
@@ -872,9 +967,14 @@
     if (contactForm) {
       contactForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const senderName = $("#sender-name")?.value.trim() || "Ziyaretçi";
-        const subject = $("#sender-subject")?.value.trim() || "Akademik İletişim";
-        showToast(`Teşekkürler ${senderName}. "${subject}" konulu mesajınız hazırlandı.`);
+        const senderName = $("#sender-name")?.value.trim() || (state.lang === "en" ? "Visitor" : "Ziyaretçi");
+        const subjectEl = $("#sender-subject");
+        const subject = subjectEl?.selectedOptions?.[0]?.textContent?.trim() || subjectEl?.value.trim() || "";
+        const msg =
+          state.lang === "en"
+            ? `Thank you, ${senderName}. Your message regarding "${subject}" is ready.`
+            : `Teşekkürler ${senderName}. "${subject}" konulu mesajınız hazırlandı.`;
+        showToast(msg);
         contactForm.reset();
       });
     }
@@ -884,17 +984,12 @@
   // Başlatma
   // ------------------------------------------------------------------------
   document.addEventListener("DOMContentLoaded", () => {
-    initPreloader();
     initTheme();
+    initLanguage();
+    initPreloader();
     initScrollAndNav();
-    renderMetricsAndSpecialties();
-    renderHomeHighlights();
-    renderBlogSection();
     initBlogEvents();
-    renderTimelineThesesProjects();
-    renderPublications();
     initPublicationsEvents();
-    renderCourses();
     initContactAndPrint();
     initRevealObservers();
   });

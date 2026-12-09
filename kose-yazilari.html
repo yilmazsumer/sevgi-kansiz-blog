@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="css/animations.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Ana içeriğe atla</a>
+  <a class="skip-link" href="#main-content" data-i18n="common.skip">Ana içeriğe atla</a>
 
   <div class="page-preloader" id="page-preloader" role="status" aria-live="polite">
     <div class="page-preloader__inner">
@@ -33,7 +33,7 @@
         <span class="orbital-loader__ring orbital-loader__ring--2"></span>
         <span class="orbital-loader__ring orbital-loader__ring--3"></span>
       </div>
-      <div class="page-preloader__title">Dr. Öğr. Üyesi Sevgi KANSIZ</div>
+      <div class="page-preloader__title" data-i18n="brand.name">Dr. Öğr. Üyesi Sevgi KANSIZ</div>
       <div class="page-preloader__status" id="preloader-status">Köşe Yazıları &amp; Bilim Blogu Yükleniyor...</div>
       <div class="page-preloader__bar" aria-hidden="true"></div>
     </div>
@@ -62,25 +62,30 @@
           </svg>
         </div>
         <div class="brand__text">
-          <span class="brand__name">Dr. Öğr. Üyesi Sevgi KANSIZ</span>
-          <span class="brand__sub">Samsun Üniversitesi • Temel Bilimler Bölümü</span>
+          <span class="brand__name" data-i18n="brand.name">Dr. Öğr. Üyesi Sevgi KANSIZ</span>
+          <span class="brand__sub" data-i18n="brand.sub">Samsun Üniversitesi • Temel Bilimler Bölümü</span>
         </div>
       </a>
 
       <nav class="nav-links" aria-label="Ana Menü">
-        <a class="nav-link" href="index.html">Ana Sayfa</a>
-        <a class="nav-link" href="hakkimda.html">Özgeçmiş</a>
-        <a class="nav-link" href="kose-yazilari.html">Köşe Yazıları</a>
-        <a class="nav-link" href="tezler-projeler.html">Tez &amp; Projeler</a>
-        <a class="nav-link" href="makaleler.html">Makaleler</a>
-        <a class="nav-link" href="iletisim.html">İletişim</a>
+        <a class="nav-link" href="index.html" data-i18n="nav.home">Ana Sayfa</a>
+        <a class="nav-link" href="hakkimda.html" data-i18n="nav.about">Özgeçmiş</a>
+        <a class="nav-link" href="kose-yazilari.html" data-i18n="nav.blog">Köşe Yazıları</a>
+        <a class="nav-link" href="tezler-projeler.html" data-i18n="nav.theses">Tez &amp; Projeler</a>
+        <a class="nav-link" href="makaleler.html" data-i18n="nav.articles">Makaleler</a>
+        <a class="nav-link" href="iletisim.html" data-i18n="nav.contact">İletişim</a>
       </nav>
 
       <div class="nav-actions">
+        <div class="lang-switcher" role="group" aria-label="Dil Seçimi">
+          <button type="button" class="lang-btn" data-lang-target="tr" aria-pressed="true">TR</button>
+          <button type="button" class="lang-btn" data-lang-target="en" aria-pressed="false">EN</button>
+        </div>
+
         <div class="theme-switcher" role="group" aria-label="Tema Seçici">
-          <button type="button" class="theme-btn" data-theme-target="light" aria-pressed="true">Açık</button>
-          <button type="button" class="theme-btn" data-theme-target="dark" aria-pressed="false">Gece</button>
-          <button type="button" class="theme-btn" data-theme-target="sepia" aria-pressed="false">Sepya</button>
+          <button type="button" class="theme-btn" data-theme-target="light" aria-pressed="true" data-i18n="theme.light">Açık</button>
+          <button type="button" class="theme-btn" data-theme-target="dark" aria-pressed="false" data-i18n="theme.dark">Gece</button>
+          <button type="button" class="theme-btn" data-theme-target="sepia" aria-pressed="false" data-i18n="theme.sepia">Sepya</button>
         </div>
 
         <button
@@ -102,12 +107,12 @@
   </header>
 
   <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobil Gezinti Menüsü">
-    <a class="nav-link" href="index.html">Ana Sayfa</a>
-    <a class="nav-link" href="hakkimda.html">Akademik Özgeçmiş</a>
-    <a class="nav-link" href="kose-yazilari.html">Köşe Yazıları &amp; Bilim Blogu</a>
-    <a class="nav-link" href="tezler-projeler.html">Tezler, Projeler &amp; Dersler</a>
-    <a class="nav-link" href="makaleler.html">Makaleler &amp; Bildiriler</a>
-    <a class="nav-link" href="iletisim.html">İletişim &amp; Ballıca Kampüsü</a>
+    <a class="nav-link" href="index.html" data-i18n="nav.home">Ana Sayfa</a>
+    <a class="nav-link" href="hakkimda.html" data-i18n="nav.aboutFull">Akademik Özgeçmiş</a>
+    <a class="nav-link" href="kose-yazilari.html" data-i18n="nav.blogFull">Köşe Yazıları &amp; Bilim Blogu</a>
+    <a class="nav-link" href="tezler-projeler.html" data-i18n="nav.thesesFull">Tezler, Projeler &amp; Dersler</a>
+    <a class="nav-link" href="makaleler.html" data-i18n="nav.articlesFull">Makaleler &amp; Bildiriler</a>
+    <a class="nav-link" href="iletisim.html" data-i18n="nav.contactFull">İletişim &amp; Ballıca Kampüsü</a>
   </nav>
 
   <main id="main-content">
@@ -120,18 +125,18 @@
       <div class="container page-banner__grid">
         <div>
           <div class="page-banner__breadcrumb">
-            <a href="index.html">Ana Sayfa</a>
+            <a href="index.html" data-i18n="nav.home">Ana Sayfa</a>
             <span>/</span>
-            <span>Köşe Yazıları</span>
+            <span data-i18n="blog.crumb">Köşe Yazıları</span>
           </div>
-          <h1 class="page-banner__title">Köşe Yazıları &amp; Bilim Blogu</h1>
-          <p class="section-desc">
+          <h1 class="page-banner__title" data-i18n="blog.title">Köşe Yazıları &amp; Bilim Blogu</h1>
+          <p class="section-desc" data-i18n="blog.desc">
             Laboratuvar deneyimleri, X-ışını kırınımının fiziksel estetiği, hesaplamalı kuantum modelleri ve Ballıca Kampüsü’nde temel bilimler üzerine kaleme alınmış yazılar.
           </p>
         </div>
 
         <div class="physics-formula-pill">
-          <span class="physics-formula-pill__label">Bragg Kırınım Yasası</span>
+          <span class="physics-formula-pill__label" data-i18n="blog.eqLabel">Bragg Kırınım Yasası</span>
           <span class="physics-formula-pill__eq">n · λ = 2 · dₕₖₗ · sin(θ)</span>
         </div>
       </div>
@@ -141,8 +146,8 @@
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__meta">
-            <span class="section-eyebrow">Bilim İletişimi &amp; Denemeler</span>
-            <h2 class="section-title">Kristalografi, Kuantum ve Akademi Üzerine</h2>
+            <span class="section-eyebrow" data-i18n="blog.eyebrow">Bilim İletişimi &amp; Denemeler</span>
+            <h2 class="section-title" data-i18n="blog.sectionTitle">Kristalografi, Kuantum ve Akademi Üzerine</h2>
           </div>
           <span class="badge badge--neutral" id="blog-count">6 köşe yazısı listeleniyor</span>
         </div>
@@ -161,6 +166,7 @@
               class="search-input"
               id="blog-search-input"
               placeholder="Köşe yazılarında ara (örn. Hirshfeld, DFT)..."
+              data-i18n-placeholder="blog.searchPlaceholder"
               aria-label="Köşe yazılarında ara"
             />
           </div>
@@ -175,23 +181,23 @@
     <div class="container">
       <div class="footer-compact">
         <div>
-          <strong class="font-serif" style="font-size: 1.05rem;">Dr. Öğr. Üyesi Sevgi KANSIZ</strong>
-          <div style="font-size: var(--text-xs); color: var(--text-muted);">
+          <strong class="font-serif" style="font-size: 1.05rem;" data-i18n="brand.name">Dr. Öğr. Üyesi Sevgi KANSIZ</strong>
+          <div style="font-size: var(--text-xs); color: var(--text-muted);" data-i18n="footer.sub">
             Samsun Üniversitesi • Temel Bilimler Bölümü • Ballıca Kampüsü
           </div>
         </div>
         <nav class="footer-compact__links" aria-label="Alt Menü">
-          <a href="index.html">Ana Sayfa</a>
-          <a href="hakkimda.html">Özgeçmiş</a>
-          <a href="tezler-projeler.html">Tez &amp; Projeler</a>
-          <a href="makaleler.html">Makaleler</a>
-          <a href="iletisim.html">İletişim</a>
+          <a href="index.html" data-i18n="nav.home">Ana Sayfa</a>
+          <a href="hakkimda.html" data-i18n="nav.about">Özgeçmiş</a>
+          <a href="tezler-projeler.html" data-i18n="nav.theses">Tez &amp; Projeler</a>
+          <a href="makaleler.html" data-i18n="nav.articles">Makaleler</a>
+          <a href="iletisim.html" data-i18n="nav.contact">İletişim</a>
           <a href="https://avesis.samsun.edu.tr/sevgi.kansiz" target="_blank" rel="noopener noreferrer">AVESİS ↗</a>
           <a href="https://orcid.org/0000-0002-8433-7975" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
         </nav>
       </div>
       <div style="padding-top: 0.75rem; border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; font-size: var(--text-xs); color: var(--text-muted);">
-        <span>© 2026 Dr. Öğr. Üyesi Sevgi KANSIZ</span>
+        <span data-i18n="footer.copy">© 2026 Dr. Öğr. Üyesi Sevgi KANSIZ</span>
         <span>sevgi.kansiz@samsun.edu.tr</span>
       </div>
     </div>
@@ -208,8 +214,8 @@
         <div class="reader-modal__controls">
           <button type="button" class="btn btn--secondary btn--sm" id="reader-font-dec" title="Yazı boyutunu küçült">A-</button>
           <button type="button" class="btn btn--secondary btn--sm" id="reader-font-inc" title="Yazı boyutunu büyüt">A+</button>
-          <button type="button" class="btn btn--ghost btn--sm" id="reader-share-btn">Bilgiyi Kopyala</button>
-          <button type="button" class="btn btn--primary btn--sm" id="reader-close-btn">Kapat ✕</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="reader-share-btn" data-i18n="reader.copyInfo">Bilgiyi Kopyala</button>
+          <button type="button" class="btn btn--primary btn--sm" id="reader-close-btn" data-i18n="reader.close">Kapat ✕</button>
         </div>
       </div>
 
