@@ -1112,20 +1112,28 @@
   .site-footer {
     background: var(--bg-secondary);
     border-top: 1px solid var(--border-subtle);
-    padding-block: var(--space-xl) var(--space-lg);
+    padding-block: var(--space-lg) var(--space-md);
   }
 
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;
-    gap: var(--space-lg);
-    margin-bottom: var(--space-lg);
+  .footer-compact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-bottom: var(--space-md);
   }
 
-  @media (max-width: 780px) {
-    .footer-grid {
-      grid-template-columns: 1fr;
-    }
+  .footer-compact__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+
+  .footer-compact__links a:hover {
+    color: var(--brand-teal);
   }
 
   .toast {

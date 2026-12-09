@@ -396,11 +396,6 @@
     if (homePostsHost) {
       homePostsHost.innerHTML = DATA.blogPosts.slice(0, 3).map(renderBlogCardHTML).join("");
     }
-
-    const homePubsHost = $("#home-latest-pubs");
-    if (homePubsHost) {
-      homePubsHost.innerHTML = DATA.publications.slice(0, 4).map(renderPublicationCardHTML).join("");
-    }
   }
 
   // ------------------------------------------------------------------------
@@ -450,45 +445,54 @@
     }
 
     const featured = DATA.blogPosts.find((p) => p.featured) || DATA.blogPosts[0];
+    const isDefaultView = state.blogCategory === "Tümü" && !state.blogSearch.trim();
+
     if (featuredHost && featured) {
-      featuredHost.innerHTML = `
-        <article class="featured-post">
-          <div>
-            <div class="flex-wrap">
-              <span class="badge badge--amber">Öne Çıkan Köşe Yazısı</span>
-              <span class="badge badge--teal">${escapeHTML(featured.category)}</span>
+      featuredHost.classList.toggle("hidden", !isDefaultView);
+      if (isDefaultView) {
+        featuredHost.innerHTML = `
+          <article class="featured-post">
+            <div>
+              <div class="flex-wrap">
+                <span class="badge badge--amber">Öne Çıkan Köşe Yazısı</span>
+                <span class="badge badge--teal">${escapeHTML(featured.category)}</span>
+              </div>
+              <h3 class="font-serif" style="font-size: var(--text-2xl); margin-block: 0.75rem;">
+                ${escapeHTML(featured.title)}
+              </h3>
+              <p style="margin-bottom: 1rem;">${escapeHTML(featured.excerpt)}</p>
+              <div class="flex-wrap" style="align-items: center; justify-content: space-between; margin-top: 1.25rem;">
+                <span style="font-size: var(--text-xs); color: var(--text-muted);">
+                  ${escapeHTML(featured.date)} • ${escapeHTML(featured.readTime)}
+                </span>
+                <button type="button" class="btn btn--primary" data-open-post="${featured.id}">
+                  Tam Metni Oku →
+                </button>
+              </div>
             </div>
-            <h3 class="font-serif" style="font-size: var(--text-2xl); margin-block: 0.75rem;">
-              ${escapeHTML(featured.title)}
-            </h3>
-            <p style="margin-bottom: 1rem;">${escapeHTML(featured.excerpt)}</p>
-            <div class="flex-wrap" style="align-items: center; justify-content: space-between; margin-top: 1.25rem;">
-              <span style="font-size: var(--text-xs); color: var(--text-muted);">
-                ${escapeHTML(featured.date)} • ${escapeHTML(featured.readTime)}
-              </span>
-              <button type="button" class="btn btn--primary" data-open-post="${featured.id}">
-                Tam Metni Oku →
-              </button>
+            <div class="featured-post__visual">
+              <div style="color: var(--brand-teal); font-weight: 700;">KRİSTALOGRAFİ REFERANS DENKLEMİ</div>
+              <div class="formula-box">${escapeHTML(featured.formula)}</div>
+              <div class="flex-wrap">
+                ${featured.tags.map((t) => `<span class="badge badge--neutral">#${escapeHTML(t)}</span>`).join("")}
+              </div>
             </div>
-          </div>
-          <div class="featured-post__visual">
-            <div style="color: var(--brand-teal); font-weight: 700;">KRİSTALOGRAFİ REFERANS DENKLEMİ</div>
-            <div class="formula-box">${escapeHTML(featured.formula)}</div>
-            <div class="flex-wrap">
-              ${featured.tags.map((t) => `<span class="badge badge--neutral">#${escapeHTML(t)}</span>`).join("")}
-            </div>
-          </div>
-        </article>
-      `;
+          </article>
+        `;
+      }
     }
 
-    const posts = getFilteredPosts();
+    const allMatches = getFilteredPosts();
+    const gridPosts = isDefaultView && featured
+      ? allMatches.filter((p) => p.id !== featured.id)
+      : allMatches;
+
     if (countLabel) {
-      countLabel.textContent = `${posts.length} köşe yazısı listeleniyor`;
+      countLabel.textContent = `${allMatches.length} köşe yazısı listeleniyor`;
     }
 
     if (gridHost) {
-      if (!posts.length) {
+      if (!allMatches.length) {
         gridHost.innerHTML = `
           <div class="card" style="grid-column: 1 / -1; text-align: center;">
             <p>Aradığınız kritere uygun köşe yazısı bulunamadı. Filtreleri sıfırlamayı deneyebilirsiniz.</p>
@@ -497,7 +501,7 @@
         return;
       }
 
-      gridHost.innerHTML = posts.map(renderBlogCardHTML).join("");
+      gridHost.innerHTML = gridPosts.map(renderBlogCardHTML).join("");
     }
   }
 

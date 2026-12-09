@@ -195,32 +195,32 @@
 
     <section class="section section--tinted">
       <div class="container">
-        <div class="bento-grid" data-reveal>
-          <article class="card stanford-card bento-item--stanford">
+        <div class="dual-grid" data-reveal>
+          <article class="card">
+            <span class="section-eyebrow">Uzmanlık Alanları</span>
+            <h2 class="font-serif" style="font-size: var(--text-2xl); margin-bottom: 0.85rem;">
+              Araştırma Disiplinleri &amp; Yöntemler
+            </h2>
+            <p style="font-size: var(--text-sm); margin-bottom: 1rem;">
+              Deneysel tek kristal X-ışını kırınımı ile kuantum mekaniksel hesaplamaları birleştiren çok disiplinli araştırma yaklaşımı.
+            </p>
+            <div class="flex-wrap" id="specialties-list"></div>
+          </article>
+
+          <article class="card stanford-card">
             <div>
               <span class="badge badge--amber">Küresel Bilimsel Başarı</span>
               <h2 class="stanford-card__title font-serif">
-                Stanford Üniversitesi &amp; Elsevier “Dünyanın En Etkili Bilim İnsanları”
+                Stanford &amp; Elsevier “Dünyanın En Etkili Bilim İnsanları”
               </h2>
-              <p>
-                Uluslararası atıf etkisi, h-indeksi ve bilimsel üretkenlik ölçütlerine dayanan listede
-                <strong>Yıllık Etki (Single-Year Impact)</strong> kategorisinde yer almıştır.
+              <p style="font-size: var(--text-sm);">
+                Yıllık Etki (Single-Year Impact) kategorisinde uluslararası atıf etkisi ve h-indeksi ölçütleriyle listede yer almıştır.
               </p>
             </div>
             <div class="flex-wrap">
               <a class="btn btn--secondary btn--sm" href="makaleler.html">Makaleleri İncele →</a>
               <a class="btn btn--ghost btn--sm" href="tezler-projeler.html">Tezler &amp; Projeler →</a>
             </div>
-          </article>
-
-          <div class="bento-item--metrics" id="metrics-grid"></div>
-
-          <article class="card" style="grid-column: span 12;">
-            <span class="section-eyebrow">Uzmanlık Alanları</span>
-            <h3 class="font-serif" style="font-size: var(--text-xl); margin-bottom: 0.85rem;">
-              Araştırma Disiplinleri &amp; Yöntemler
-            </h3>
-            <div class="flex-wrap" id="specialties-list"></div>
           </article>
         </div>
       </div>
@@ -229,38 +229,26 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
+      <div class="footer-compact">
         <div>
-          <h3 class="font-serif" style="font-size: var(--text-xl); margin-bottom: 0.4rem;">Dr. Öğr. Üyesi Sevgi KANSIZ</h3>
-          <p style="font-size: var(--text-sm);">
-            Samsun Üniversitesi Ballıca Kampüsü, Mühendislik ve Doğa Bilimleri Fakültesi, Temel Bilimler Bölümü.
-          </p>
+          <strong class="font-serif" style="font-size: 1.05rem;">Dr. Öğr. Üyesi Sevgi KANSIZ</strong>
+          <div style="font-size: var(--text-xs); color: var(--text-muted);">
+            Samsun Üniversitesi • Temel Bilimler Bölümü • Ballıca Kampüsü
+          </div>
         </div>
-        <div>
-          <h4 style="font-size: var(--text-sm); margin-bottom: 0.6rem;">Sayfalar</h4>
-          <ul style="display: grid; gap: 0.35rem; font-size: var(--text-sm); color: var(--text-muted);">
-            <li><a href="index.html">Ana Sayfa</a></li>
-            <li><a href="hakkimda.html">Akademik Özgeçmiş</a></li>
-            <li><a href="kose-yazilari.html">Köşe Yazıları</a></li>
-            <li><a href="tezler-projeler.html">Tezler, Projeler &amp; Dersler</a></li>
-            <li><a href="makaleler.html">Makaleler Kütüphanesi</a></li>
-            <li><a href="iletisim.html">İletişim</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 style="font-size: var(--text-sm); margin-bottom: 0.6rem;">Resmi Kaynaklar</h4>
-          <ul style="display: grid; gap: 0.35rem; font-size: var(--text-sm); color: var(--text-muted);">
-            <li><a href="https://avesis.samsun.edu.tr/sevgi.kansiz" target="_blank" rel="noopener noreferrer">Samsun Üniversitesi AVESİS</a></li>
-            <li><a href="https://orcid.org/0000-0002-8433-7975" target="_blank" rel="noopener noreferrer">ORCID Kaydı</a></li>
-            <li><a href="https://www.researchgate.net/profile/Sevgi-Kansiz" target="_blank" rel="noopener noreferrer">ResearchGate Profili</a></li>
-            <li><a href="https://scholar.google.com/scholar?q=%22Sevgi+Kans%C4%B1z%22+OR+%22Sevgi+Kansiz%22" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
-          </ul>
-        </div>
+        <nav class="footer-compact__links" aria-label="Alt Menü">
+          <a href="index.html">Ana Sayfa</a>
+          <a href="kose-yazilari.html">Köşe Yazıları</a>
+          <a href="tezler-projeler.html">Tez &amp; Projeler</a>
+          <a href="makaleler.html">Makaleler</a>
+          <a href="iletisim.html">İletişim</a>
+          <a href="https://avesis.samsun.edu.tr/sevgi.kansiz" target="_blank" rel="noopener noreferrer">AVESİS ↗</a>
+          <a href="https://orcid.org/0000-0002-8433-7975" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+        </nav>
       </div>
-
-      <div style="padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; font-size: var(--text-xs); color: var(--text-muted);">
-        <span>© 2026 Dr. Öğr. Üyesi Sevgi KANSIZ — Resmi Akademik Web Sitesi ve Bilim Blogu</span>
-        <span>Samsun Üniversitesi • Mühendislik ve Doğa Bilimleri Fakültesi • Ballıca Kampüsü</span>
+      <div style="padding-top: 0.75rem; border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; font-size: var(--text-xs); color: var(--text-muted);">
+        <span>© 2026 Dr. Öğr. Üyesi Sevgi KANSIZ</span>
+        <span>sevgi.kansiz@samsun.edu.tr</span>
       </div>
     </div>
   </footer>
