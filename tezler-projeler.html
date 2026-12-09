@@ -150,6 +150,66 @@
         </div>
 
         <div class="dual-grid" id="theses-grid" data-reveal></div>
+
+        <!-- Kuantum & Moleküler Fizik Modelleri -->
+        <div class="physics-models-grid" data-reveal>
+          <article class="physics-model-card">
+            <div class="physics-model-card__head">
+              <span class="badge badge--teal" data-i18n="theses.benzeneBadge">Yüksek Lisans Tezi Modeli</span>
+              <span class="badge badge--neutral font-mono">D₆ₕ Simetri</span>
+            </div>
+            <h3 class="font-serif" style="font-size: var(--text-xl);" data-i18n="theses.benzeneTitle">
+              Benzen (C₆H₆) Simetrik Halka Soluma Titreşimi
+            </h3>
+            <div class="physics-model-stage">
+              <svg viewBox="0 0 240 160" width="220" height="150" fill="none" role="img" aria-label="Benzen molekülü titreşim kipi modeli">
+                <g class="benzene-ring-group">
+                  <polygon points="120,26 167,53 167,107 120,134 73,107 73,53" stroke="var(--brand-navy)" stroke-width="2.5" />
+                  <circle class="benzene-pi-ring" cx="120" cy="80" r="30" stroke="var(--brand-teal)" stroke-width="2" stroke-dasharray="7 5" />
+                  <circle cx="120" cy="26" r="5" fill="var(--brand-amber)" />
+                  <circle cx="167" cy="53" r="5" fill="var(--brand-amber)" />
+                  <circle cx="167" cy="107" r="5" fill="var(--brand-amber)" />
+                  <circle cx="120" cy="134" r="5" fill="var(--brand-amber)" />
+                  <circle cx="73" cy="107" r="5" fill="var(--brand-amber)" />
+                  <circle cx="73" cy="53" r="5" fill="var(--brand-amber)" />
+                </g>
+              </svg>
+            </div>
+            <p style="font-size: var(--text-xs); color: var(--text-muted);" data-i18n="theses.benzeneDesc">
+              Aromatik halkada 30 temel titreşim kipinin A₁g simetrik soluma modu ve delokalize π elektron bulutu salınımı.
+            </p>
+          </article>
+
+          <article class="physics-model-card">
+            <div class="physics-model-card__head">
+              <span class="badge badge--amber" data-i18n="theses.homoBadge">Doktora &amp; DFT Modeli</span>
+              <span class="badge badge--neutral font-mono">ΔE = E_LUMO − E_HOMO</span>
+            </div>
+            <h3 class="font-serif" style="font-size: var(--text-xl);" data-i18n="theses.homoTitle">
+              HOMO → LUMO Sınır Orbital Enerji Geçişi
+            </h3>
+            <div class="physics-model-stage">
+              <svg viewBox="0 0 260 160" width="240" height="150" fill="none" role="img" aria-label="HOMO LUMO enerji seviyeleri geçiş diyagramı">
+                <!-- LUMO Seviyesi -->
+                <line x1="54" y1="42" x2="206" y2="42" stroke="var(--brand-amber)" stroke-width="2.5" stroke-dasharray="6 4" />
+                <text x="20" y="46" fill="var(--brand-amber)" font-family="monospace" font-size="11" font-weight="700">LUMO</text>
+                <!-- HOMO Seviyesi -->
+                <line x1="54" y1="118" x2="206" y2="118" stroke="var(--brand-teal)" stroke-width="2.5" />
+                <text x="20" y="122" fill="var(--brand-teal)" font-family="monospace" font-size="11" font-weight="700">HOMO</text>
+                <!-- Geçiş Oku ve Foton -->
+                <line x1="130" y1="108" x2="130" y2="54" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="3 3" />
+                <text x="142" y="84" fill="var(--text-muted)" font-family="monospace" font-size="11">hν = ΔE</text>
+                <!-- Uyarılan Elektron -->
+                <circle class="homo-lumo-electron" cx="130" cy="112" r="7" fill="var(--brand-amber)" />
+                <circle cx="102" cy="118" r="5" fill="var(--brand-teal)" />
+                <circle cx="158" cy="118" r="5" fill="var(--brand-teal)" />
+              </svg>
+            </div>
+            <p style="font-size: var(--text-xs); color: var(--text-muted);" data-i18n="theses.homoDesc">
+              Dikarboksilik asit ve Schiff bazı komplekslerinin kimyasal sertliğini ve yük transferini belirleyen sınır moleküler orbital aralığı.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 

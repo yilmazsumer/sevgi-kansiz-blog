@@ -85,13 +85,69 @@
     }
   }
 
-  /* Kaydırma ile Görünüm Animasyonu */
+  @keyframes unitCellRotate {
+    0% {
+      transform: rotateX(24deg) rotateY(0deg) rotateZ(6deg);
+    }
+    50% {
+      transform: rotateX(-18deg) rotateY(180deg) rotateZ(-6deg);
+    }
+    100% {
+      transform: rotateX(24deg) rotateY(360deg) rotateZ(6deg);
+    }
+  }
+
+  @keyframes atomPulseGlow {
+    0%,
+    100% {
+      box-shadow: 0 0 10px var(--crystal-atom-2), 0 0 24px var(--brand-amber-soft);
+    }
+    50% {
+      box-shadow: 0 0 20px var(--crystal-atom-2), 0 0 36px var(--brand-amber-soft);
+    }
+  }
+
+  @keyframes benzeneBreathe {
+    0%,
+    100% {
+      transform: scale(0.95);
+    }
+    50% {
+      transform: scale(1.06);
+    }
+  }
+
+  @keyframes electronExcite {
+    0%,
+    100% {
+      transform: translateY(0px);
+      opacity: 0.95;
+    }
+    50% {
+      transform: translateY(-48px);
+      opacity: 1;
+    }
+  }
+
+  @keyframes hotspotPulse {
+    0%,
+    100% {
+      opacity: 0.45;
+      transform: scale(0.92);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.16);
+    }
+  }
+
+  /* Kaydırma ile Görünüm Animasyonu (Kademeli Gecikmeli) */
   [data-reveal] {
     opacity: 0;
     transform: translateY(18px);
     transition:
-      opacity 600ms var(--ease-out-expo),
-      transform 600ms var(--ease-out-expo);
+      opacity 600ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+      transform 600ms var(--ease-out-expo) var(--reveal-delay, 0ms);
   }
 
   [data-reveal].is-visible {
@@ -113,7 +169,13 @@
     .bragg-beam,
     .bragg-atom,
     .page-banner__waves path,
-    .physics-wave-divider path {
+    .physics-wave-divider path,
+    .cell-3d,
+    .cell-3d__node--center,
+    .benzene-ring-group,
+    .benzene-pi-ring,
+    .homo-lumo-electron,
+    .hirshfeld-hotspot {
       animation: none !important;
     }
 

@@ -151,6 +151,29 @@
           <span class="badge badge--teal" id="pub-count"></span>
         </div>
 
+        <!-- Hirshfeld Yüzey Analizi & d_norm Temas Modeli -->
+        <article class="card hirshfeld-banner-card" data-reveal>
+          <div>
+            <span class="badge badge--amber" data-i18n="pubs.hirshfeldBadge">Moleküler Paketlenme Modeli</span>
+            <h3 class="font-serif" style="font-size: var(--text-xl); margin-block: 0.55rem;" data-i18n="pubs.hirshfeldTitle">
+              Hirshfeld Yüzeyi &amp; dₙₒᵣₘ Hidrojen Bağı Haritası
+            </h3>
+            <p style="font-size: var(--text-sm);" data-i18n="pubs.hirshfeldDesc">
+              Yayınlarımızın büyük çoğunluğunda kristal içi zayıf etkileşimler (O—H···O, N—H···O ve π···π temasları) Hirshfeld elektron yoğunluğu sınırları ve 2B parmak izi grafikleriyle nicelleştirilmektedir.
+            </p>
+          </div>
+          <div class="physics-model-stage" style="min-height: 148px;">
+            <svg viewBox="0 0 240 130" width="220" height="120" fill="none" role="img" aria-label="Hirshfeld yüzey temas haritası modeli">
+              <path d="M52,65 C52,32 88,18 122,26 C158,18 192,38 190,68 C188,100 154,114 120,106 C84,114 52,96 52,65 Z" fill="var(--brand-teal-soft)" stroke="var(--brand-teal)" stroke-width="2" />
+              <path d="M74,64 C74,44 96,35 120,40 C144,35 166,46 165,65 C164,86 142,95 120,90 C96,95 74,84 74,64 Z" stroke="var(--brand-navy)" stroke-width="1.2" stroke-dasharray="4 4" />
+              <circle class="hirshfeld-hotspot" cx="76" cy="48" r="8" fill="var(--brand-amber)" fill-opacity="0.72" />
+              <circle class="hirshfeld-hotspot hirshfeld-hotspot--delay" cx="166" cy="82" r="8" fill="var(--brand-amber)" fill-opacity="0.72" />
+              <text x="36" y="34" fill="var(--brand-amber)" font-family="monospace" font-size="9.5" font-weight="700">O—H···O</text>
+              <text x="152" y="108" fill="var(--brand-amber)" font-family="monospace" font-size="9.5" font-weight="700">d_norm &lt; 0</text>
+            </svg>
+          </div>
+        </article>
+
         <div class="filter-toolbar" data-reveal>
           <div class="filter-pills" id="pub-year-filters" role="group" aria-label="Yayın Yılı Filtresi"></div>
 

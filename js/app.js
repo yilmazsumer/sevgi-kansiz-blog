@@ -261,8 +261,9 @@
 
     const revealObserver = new IntersectionObserver(
       (entries, obs) => {
-        entries.forEach((entry) => {
+        entries.forEach((entry, idx) => {
           if (entry.isIntersecting) {
+            entry.target.style.setProperty("--reveal-delay", `${Math.min(idx, 4) * 55}ms`);
             entry.target.classList.add("is-visible");
             obs.unobserve(entry.target);
           }
